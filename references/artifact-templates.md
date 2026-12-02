@@ -109,11 +109,8 @@
   - *Component Tokens:* [ค่าตัวแปรเฉพาะปุ่ม, การ์ด, อินพุต]
 - **วินัยด้านเนื้อหา (Content Discipline Check):** ผ่านเกณฑ์ 100% (ไร้ข้อมูล telemetry ปลอม, ไร้ subtitle ขยะ, ใช้ copy มาตรฐาน, ใช้ Inline SVG แทน Emoji, และตัดสำนวน AI Cliché ทั้งหมด)
 - **การเข้าถึงและสถานะ (Accessibility & States):** คอนทราสต์ผ่าน WCAG AA ขั้นต่ำ 4.5:1, มีสถานะ Hover/Active/Focus-visible ครบทุกคอนโทรล, รองรับ Mobile Touch Target 44x44px
-- **ตัวเลือกแนวทางการออกแบบสำหรับเลือกใช้งานใน preview.html (ขั้นต่ำ 3-4 แบบ):**
-  - **แนวทาง A ([ชื่อแนวทาง/Anchor เช่น Swiss Clean]):** [อธิบายอารมณ์ โทนสี และกลุ่มผู้ใช้งานเป้าหมาย]
-  - **แนวทาง B ([ชื่อแนวทาง/Anchor เช่น Aurora Modern]):** [อธิบายอารมณ์ โทนสี และกลุ่มผู้ใช้งานเป้าหมาย]
-  - **แนวทาง C ([ชื่อแนวทาง/Anchor เช่น Industrial Dark]):** [อธิบายอารมณ์ โทนสี และกลุ่มผู้ใช้งานเป้าหมาย]
-  - **แนวทาง D ([ชื่อแนวทาง/Anchor เช่น Organic Warm]):** [อธิบายอารมณ์ โทนสี และกลุ่มผู้ใช้งานเป้าหมาย]
+- **แนวทางใน `preview.html` (3–4 ตัวเลือก):** [ต่อหนึ่งตัวเลือก ระบุองค์ประกอบที่เห็นก่อน ตำแหน่งของงานหลัก เส้นทางเปิดรายละเอียด และเหตุผลที่เหมาะกับผู้ใช้]
+- **ผลเปรียบเทียบโครงหน้า:** [อ้างภาพหรือ wireframe ที่ใช้สีและฟอนต์กลาง พร้อมระบุความต่างเชิงโครงสร้างที่พบ]
 ```
 
 ---
@@ -123,16 +120,11 @@
 ```markdown
 # Design System Architecture
 
-## 1. Visual Direction & Multi-Theme Selection
-- **Product Type & Audience:** [e.g. B2B Analytics Dashboard for Engineers]
-- **Theme A ([Anchor name e.g. Swiss Clean]):**
-  - *Differentiator:* [e.g. Strict grid layout, crisp high-contrast typography]
-- **Theme B ([Anchor name e.g. Aurora Modern]):**
-  - *Differentiator:* [e.g. Deep dark gradient mesh with glassmorphism surface]
-- **Theme C ([Anchor name e.g. Industrial Technical]):**
-  - *Differentiator:* [e.g. Monospace data grid, semantic signal status accents]
-- **Theme D ([Anchor name e.g. Organic Soft]):**
-  - *Differentiator:* [e.g. Warm neutral surface, rounded micro-interactions]
+## 1. แนวทางภาพและโครงหน้าจอ
+- **หน้าจอและงานหลักของผู้ใช้:** [งานหลัก ข้อมูลที่ต้องเห็นพร้อมกัน และบริบทการใช้งาน]
+- **แต่ละแนวทาง:** [องค์ประกอบที่เห็นก่อน ตำแหน่งงานหลัก รูปแบบเปิดรายละเอียด และ Anchor]
+- **หลักฐานเปรียบเทียบ:** [ตำแหน่งภาพหรือ wireframe ที่ใช้สีและฟอนต์กลาง พร้อมความต่างที่ตรวจได้]
+- **แนวทางที่เลือก:** [เหตุผลที่เหมาะกับงานหลัก และสิ่งที่ต้องเห็นใน UI จริง]
 
 ## 2. 3-Tier Design Tokens
 ### Tier 1: Primitive Tokens
@@ -184,7 +176,7 @@
 | หัวข้อตรวจสอบ | เกณฑ์มาตรฐาน | สถานะ |
 | :--- | :--- | :---: |
 | 1. Aesthetic Anchor Fidelity | ยึดมั่นใน 1 Anchor ตาม CSS Tokens ไม่ผสมข้ามสายพันธุ์ | PASS |
-| 2. Distinctive Differentiator | มีลูกเล่นที่เป็นเอกลักษณ์เฉพาะตัวอย่างน้อย 1 อย่างชัดเจน | PASS |
+| 2. Layout and Workflow | โครงหน้าตอบงานหลัก และตัวเลือกใน prototype ต่างกันเมื่อใช้สีและฟอนต์กลาง | [ผลตรวจและหลักฐาน] |
 | 3. 3-Tier Tokens Architecture | จัดการตัวแปร CSS แยก Primitive, Semantic, Component เป็นระบบ | PASS |
 | 4. Content Discipline (No Fake Data) | ไม่สร้างข้อมูล Telemetry หลอก หรือ Session ปลอมเพื่อประดับหน้า | PASS |
 | 5. Clean UI Copy & No Filler Labels | ใช้ Copy มาตรฐานสำหรับ Action ตัด Subtitle ขยะและ AI Cliché | PASS |
