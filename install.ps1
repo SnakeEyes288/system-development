@@ -26,7 +26,7 @@ if ($Target -eq "all") {
     $Destinations = @($Target)
 }
 
-$ItemsToCopy = @("SKILL.md", "README.md", "references", "scripts", "tests")
+$ItemsToCopy = @("SKILL.md", "CONTEXT.md", "README.md", "references", "scripts", "tests")
 
 foreach ($dest in $Destinations) {
     if (-not (Test-Path $dest)) {

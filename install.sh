@@ -15,7 +15,7 @@ TARGETS=(
   "$HOME/.codex/skills/system-development"
 )
 
-ITEMS=("SKILL.md" "README.md" "references" "scripts" "tests")
+ITEMS=("SKILL.md" "CONTEXT.md" "README.md" "references" "scripts" "tests")
 
 for dest in "${TARGETS[@]}"; do
   mkdir -p "$dest"

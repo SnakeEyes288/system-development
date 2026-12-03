@@ -11,6 +11,8 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+from ui_matrix import check_matrix
+
 VALID_STEPS = ["0", "1.0", "2.0", "2.5", "3.0", "3.5", "4.0", "5.0", "6.0", "6.5", "7.0"]
 GATE_STEPS = {"G1": "2.5", "G2": "3.0", "G3": "6.5"}
 GATE_NAMES = {
@@ -119,18 +121,31 @@ def subject_revision(project: Path, subject: str) -> str:
     return f"sha256:{digest.hexdigest()}"
 
 
+def gate_revision(project: Path, subject: str, ui_matrix: str | None) -> str:
+    revision = subject_revision(project, subject)
+    if ui_matrix is None:
+        return revision
+    matrix_digest, _ = check_matrix(project, ui_matrix)
+    combined = hashlib.sha256(f"{revision}:{matrix_digest}".encode("ascii")).hexdigest()
+    return f"sha256:{combined}"
+
+
 def revision_problem(project: Path, record: dict) -> str | None:
     if not nonblank(record.get("revision")):
         return "revision missing; request this gate again"
     subject = record.get("subject")
-    if subject is None:
+    matrix = record.get("ui_matrix")
+    if subject is None and matrix is None:
         return None
     try:
         if not nonblank(subject):
             return "invalid subject; request this gate again"
-        if subject_revision(project, subject) != record["revision"]:
-            return "subject changed; request this gate again"
-    except (OSError, RuntimeError, ValueError):
+        if gate_revision(project, subject, matrix) != record["revision"]:
+            artifact = "prototype or UI matrix" if matrix is not None else "subject"
+            return f"{artifact} changed; request this gate again"
+    except (OSError, RuntimeError, ValueError) as error:
+        if matrix is not None:
+            return f"UI matrix or prototype is unavailable or invalid: {error}"
         return "subject is unavailable; restore it or request this gate again"
     return None
 
@@ -191,7 +206,7 @@ def cmd_status(project: Path, checkpoint: dict) -> None:
 
         label = f"STALE ({status})" if problem else status
         print(f"[{gate}] {GATE_NAMES[gate]} (Step {step}): {label}")
-        for field in ("revision", "subject", "approver", "evidence"):
+        for field in ("revision", "subject", "ui_matrix", "approver", "evidence"):
             if record.get(field):
                 print(f"    {field.capitalize()}: {record[field]}")
         if problem:
@@ -200,20 +215,28 @@ def cmd_status(project: Path, checkpoint: dict) -> None:
 
 def cmd_request(
     project: Path, pipeline: Path, checkpoint: dict, gate: str,
-    revision: str | None, subject: str | None
+    revision: str | None, subject: str | None, ui_matrix: str | None
 ) -> None:
+    previous = checkpoint["gates"].get(gate, {})
+    if ui_matrix is not None and (gate != "G2" or subject is None):
+        raise ValueError("--ui-matrix requires G2 and a local --subject.")
+    if ui_matrix is None and subject is not None and Path(subject).as_posix() == previous.get("subject"):
+        ui_matrix = previous.get("ui_matrix")
     if subject is not None:
         if not nonblank(subject):
             raise ValueError("--subject must be a nonblank relative file path.")
         subject = Path(subject).as_posix()
-        revision = subject_revision(project, subject)
+        revision = gate_revision(project, subject, ui_matrix)
     elif not nonblank(revision):
         raise ValueError("--revision must be nonblank.")
     revision = revision.strip()
 
-    previous = checkpoint["gates"].get(gate, {})
     status = previous.get("status")
-    same_subject = previous.get("revision") == revision and previous.get("subject") == subject
+    same_subject = (
+        previous.get("revision") == revision
+        and previous.get("subject") == subject
+        and previous.get("ui_matrix") == ui_matrix
+    )
     if same_subject and (
         status == "PENDING" or decision_problem(project, gate, previous) is None
     ):
@@ -227,6 +250,8 @@ def cmd_request(
         "evidence": None,
         "updated_at": now_iso(),
     }
+    if ui_matrix is not None:
+        record["ui_matrix"] = ui_matrix
     checkpoint["gates"][gate] = record
     if gate == "G2":
         checkpoint["selected_design"] = None
@@ -235,6 +260,8 @@ def cmd_request(
         "action": "REQUEST_GATE", "gate": gate, "revision": revision,
         "subject": subject, "step": checkpoint["current_step"],
     }
+    if ui_matrix is not None:
+        event["ui_matrix"] = ui_matrix
     if status in ("PENDING", "APPROVED", "WAIVED"):
         event["previous"] = previous
     record_event(pipeline, checkpoint, event, f"Gate {gate} PENDING for {revision}.")
@@ -261,6 +288,14 @@ def cmd_decide(
     problem = revision_problem(project, record)
     if problem:
         raise ValueError(f"Gate {gate}: {problem}.")
+
+    matrix = record.get("ui_matrix")
+    if matrix is not None:
+        if status == "WAIVED":
+            raise ValueError("A G2 request with a UI matrix requires approval.")
+        _, finalists = check_matrix(project, matrix)
+        if design not in finalists:
+            raise ValueError("--design must select a finalist ID from the G2 UI matrix.")
 
     if record.get("status") == status and (
         record.get("evidence"), record.get("approver"),
@@ -316,6 +351,7 @@ def parse_args():
     source = request.add_mutually_exclusive_group(required=True)
     source.add_argument("--subject", help="Project-relative file to fingerprint")
     source.add_argument("--revision", help="Immutable ID for an external subject")
+    request.add_argument("--ui-matrix", help="Project-relative JSON matrix for a local G2 prototype")
 
     approve = commands.add_parser("approve", help="Record an approval for a pending revision")
     approve.add_argument("--gate", required=True, choices=GATE_STEPS)
@@ -349,7 +385,8 @@ def run_mutation(project: Path, pipeline: Path, args) -> None:
         else:
             checkpoint = load_checkpoint(pipeline)
             if args.cmd == "request":
-                cmd_request(project, pipeline, checkpoint, args.gate, args.revision, args.subject)
+                cmd_request(project, pipeline, checkpoint, args.gate, args.revision, args.subject,
+                            args.ui_matrix)
             elif args.cmd in ("approve", "waive"):
                 status = "APPROVED" if args.cmd == "approve" else "WAIVED"
                 cmd_decide(project, pipeline, checkpoint, args.gate, args.revision, args.evidence,
