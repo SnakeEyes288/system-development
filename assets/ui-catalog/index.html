@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คลังตัวอย่าง UI · UI01–UI36</title>
+<link rel="stylesheet" href="catalog.css">
+</head>
+<body class="catalog">
+<a class="skip" href="#main">ข้ามไปยังคลัง</a>
+<header class="catalog-nav"><a href="index.html">system-development</a><a href="#examples">ดูตัวอย่างทั้งหมด</a></header>
+<main id="main" class="gallery">
+<section class="catalog-intro"><h1>คลังตัวอย่าง UI</h1><p>เปิดลองหน้าจอ 36 แบบ แล้วเลือกแบบที่เหมาะกับงานของคุณ</p></section>
+<section id="selection" class="selection" hidden aria-label="แบบที่เลือก"><p role="status" data-selected></p>
+<label for="selection-code">รหัสสำหรับส่งให้ Agent</label><input id="selection-code" readonly>
+<button type="button" data-copy>คัดลอกรหัส</button><p data-copy-feedback role="status"></p></section>
+<section class="gallery-filters" id="examples" aria-label="ค้นหาตัวอย่าง">
+<div><label for="catalog-query">ค้นหาจากชื่อหรือรหัส</label><input id="catalog-query" type="search" name="query" autocomplete="off" placeholder="เช่น คิวอนุมัติ หรือ UI12…"></div>
+<div><label for="catalog-category">ประเภทหน้าจอ</label><select id="catalog-category" name="category"><option value="">ทุกประเภท</option><option value="queue">คิวอนุมัติ</option><option value="operations">แดชบอร์ดงาน</option><option value="search">ค้นวัสดุ</option><option value="request">ฟอร์มคำขอ</option><option value="detail">รายละเอียดทรัพย์สิน</option><option value="service">เลือกบริการ</option></select></div>
+<p class="gallery-count" data-catalog-count role="status">36 ตัวอย่าง</p>
+</section>
+<ul class="catalog-grid"><li class="catalog-card" data-category="queue" data-catalog-item>
+<a href="examples/UI01.html" class="card-link">
+<img class="layout-shot" src="previews/UI01.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI01</span><h2>คิวอนุมัติ<span>มุมมองสองฝั่ง</span></h2>
+<p>คิวแบบตารางและแผงตรวจด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="operations" data-catalog-item>
+<a href="examples/UI07.html" class="card-link">
+<img class="layout-shot" src="previews/UI07.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI07</span><h2>แดชบอร์ดงาน<span>รางนำทาง</span></h2>
+<p>แถบนำทางประจำด้านซ้ายและพื้นที่ทำงานเต็มแนวขวา</p>
+</a></li><li class="catalog-card" data-category="search" data-catalog-item>
+<a href="examples/UI13.html" class="card-link">
+<img class="layout-shot" src="previews/UI13.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI13</span><h2>ค้นวัสดุ<span>ลำดับแนวตั้ง</span></h2>
+<p>หน้าอ่านแนวตั้ง ไล่เรื่องจากรายการไปยังขั้นถัดไป</p>
+</a></li><li class="catalog-card" data-category="request" data-catalog-item>
+<a href="examples/UI19.html" class="card-link">
+<img class="layout-shot" src="previews/UI19.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI19</span><h2>ฟอร์มคำขอ<span>มุมมองแบบกระดาน</span></h2>
+<p>บล็อกเปรียบเทียบเป็นกระดานและสรุปรายละเอียดข้างกัน</p>
+</a></li><li class="catalog-card" data-category="detail" data-catalog-item>
+<a href="examples/UI25.html" class="card-link">
+<img class="layout-shot" src="previews/UI25.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI25</span><h2>รายละเอียดทรัพย์สิน<span>รายละเอียดเป็นหลัก</span></h2>
+<p>เปิดที่รายละเอียดขนาดใหญ่และใช้ดัชนีรายการด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="service" data-catalog-item>
+<a href="examples/UI31.html" class="card-link">
+<img class="layout-shot" src="previews/UI31.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI31</span><h2>เลือกบริการ<span>เปิดรายละเอียดเป็นชั้น</span></h2>
+<p>หน้าค้นหาเต็มความกว้างและเปิดหน้าต่างทำรายการเมื่อเลือก</p>
+</a></li><li class="catalog-card" data-category="operations" data-catalog-item>
+<a href="examples/UI02.html" class="card-link">
+<img class="layout-shot" src="previews/UI02.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI02</span><h2>แดชบอร์ดงาน<span>มุมมองสองฝั่ง</span></h2>
+<p>คิวแบบตารางและแผงตรวจด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="search" data-catalog-item>
+<a href="examples/UI08.html" class="card-link">
+<img class="layout-shot" src="previews/UI08.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI08</span><h2>ค้นวัสดุ<span>รางนำทาง</span></h2>
+<p>แถบนำทางประจำด้านซ้ายและพื้นที่ทำงานเต็มแนวขวา</p>
+</a></li><li class="catalog-card" data-category="request" data-catalog-item>
+<a href="examples/UI14.html" class="card-link">
+<img class="layout-shot" src="previews/UI14.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI14</span><h2>ฟอร์มคำขอ<span>ลำดับแนวตั้ง</span></h2>
+<p>หน้าอ่านแนวตั้ง ไล่เรื่องจากรายการไปยังขั้นถัดไป</p>
+</a></li><li class="catalog-card" data-category="detail" data-catalog-item>
+<a href="examples/UI20.html" class="card-link">
+<img class="layout-shot" src="previews/UI20.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI20</span><h2>รายละเอียดทรัพย์สิน<span>มุมมองแบบกระดาน</span></h2>
+<p>บล็อกเปรียบเทียบเป็นกระดานและสรุปรายละเอียดข้างกัน</p>
+</a></li><li class="catalog-card" data-category="service" data-catalog-item>
+<a href="examples/UI26.html" class="card-link">
+<img class="layout-shot" src="previews/UI26.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI26</span><h2>เลือกบริการ<span>รายละเอียดเป็นหลัก</span></h2>
+<p>เปิดที่รายละเอียดขนาดใหญ่และใช้ดัชนีรายการด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="queue" data-catalog-item>
+<a href="examples/UI32.html" class="card-link">
+<img class="layout-shot" src="previews/UI32.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI32</span><h2>คิวอนุมัติ<span>เปิดรายละเอียดเป็นชั้น</span></h2>
+<p>หน้าค้นหาเต็มความกว้างและเปิดหน้าต่างทำรายการเมื่อเลือก</p>
+</a></li><li class="catalog-card" data-category="search" data-catalog-item>
+<a href="examples/UI03.html" class="card-link">
+<img class="layout-shot" src="previews/UI03.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI03</span><h2>ค้นวัสดุ<span>มุมมองสองฝั่ง</span></h2>
+<p>คิวแบบตารางและแผงตรวจด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="request" data-catalog-item>
+<a href="examples/UI09.html" class="card-link">
+<img class="layout-shot" src="previews/UI09.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI09</span><h2>ฟอร์มคำขอ<span>รางนำทาง</span></h2>
+<p>แถบนำทางประจำด้านซ้ายและพื้นที่ทำงานเต็มแนวขวา</p>
+</a></li><li class="catalog-card" data-category="detail" data-catalog-item>
+<a href="examples/UI15.html" class="card-link">
+<img class="layout-shot" src="previews/UI15.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI15</span><h2>รายละเอียดทรัพย์สิน<span>ลำดับแนวตั้ง</span></h2>
+<p>หน้าอ่านแนวตั้ง ไล่เรื่องจากรายการไปยังขั้นถัดไป</p>
+</a></li><li class="catalog-card" data-category="service" data-catalog-item>
+<a href="examples/UI21.html" class="card-link">
+<img class="layout-shot" src="previews/UI21.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI21</span><h2>เลือกบริการ<span>มุมมองแบบกระดาน</span></h2>
+<p>บล็อกเปรียบเทียบเป็นกระดานและสรุปรายละเอียดข้างกัน</p>
+</a></li><li class="catalog-card" data-category="queue" data-catalog-item>
+<a href="examples/UI27.html" class="card-link">
+<img class="layout-shot" src="previews/UI27.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI27</span><h2>คิวอนุมัติ<span>รายละเอียดเป็นหลัก</span></h2>
+<p>เปิดที่รายละเอียดขนาดใหญ่และใช้ดัชนีรายการด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="operations" data-catalog-item>
+<a href="examples/UI33.html" class="card-link">
+<img class="layout-shot" src="previews/UI33.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI33</span><h2>แดชบอร์ดงาน<span>เปิดรายละเอียดเป็นชั้น</span></h2>
+<p>หน้าค้นหาเต็มความกว้างและเปิดหน้าต่างทำรายการเมื่อเลือก</p>
+</a></li><li class="catalog-card" data-category="request" data-catalog-item>
+<a href="examples/UI04.html" class="card-link">
+<img class="layout-shot" src="previews/UI04.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI04</span><h2>ฟอร์มคำขอ<span>มุมมองสองฝั่ง</span></h2>
+<p>คิวแบบตารางและแผงตรวจด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="detail" data-catalog-item>
+<a href="examples/UI10.html" class="card-link">
+<img class="layout-shot" src="previews/UI10.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI10</span><h2>รายละเอียดทรัพย์สิน<span>รางนำทาง</span></h2>
+<p>แถบนำทางประจำด้านซ้ายและพื้นที่ทำงานเต็มแนวขวา</p>
+</a></li><li class="catalog-card" data-category="service" data-catalog-item>
+<a href="examples/UI16.html" class="card-link">
+<img class="layout-shot" src="previews/UI16.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI16</span><h2>เลือกบริการ<span>ลำดับแนวตั้ง</span></h2>
+<p>หน้าอ่านแนวตั้ง ไล่เรื่องจากรายการไปยังขั้นถัดไป</p>
+</a></li><li class="catalog-card" data-category="queue" data-catalog-item>
+<a href="examples/UI22.html" class="card-link">
+<img class="layout-shot" src="previews/UI22.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI22</span><h2>คิวอนุมัติ<span>มุมมองแบบกระดาน</span></h2>
+<p>บล็อกเปรียบเทียบเป็นกระดานและสรุปรายละเอียดข้างกัน</p>
+</a></li><li class="catalog-card" data-category="operations" data-catalog-item>
+<a href="examples/UI28.html" class="card-link">
+<img class="layout-shot" src="previews/UI28.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI28</span><h2>แดชบอร์ดงาน<span>รายละเอียดเป็นหลัก</span></h2>
+<p>เปิดที่รายละเอียดขนาดใหญ่และใช้ดัชนีรายการด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="search" data-catalog-item>
+<a href="examples/UI34.html" class="card-link">
+<img class="layout-shot" src="previews/UI34.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI34</span><h2>ค้นวัสดุ<span>เปิดรายละเอียดเป็นชั้น</span></h2>
+<p>หน้าค้นหาเต็มความกว้างและเปิดหน้าต่างทำรายการเมื่อเลือก</p>
+</a></li><li class="catalog-card" data-category="detail" data-catalog-item>
+<a href="examples/UI05.html" class="card-link">
+<img class="layout-shot" src="previews/UI05.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI05</span><h2>รายละเอียดทรัพย์สิน<span>มุมมองสองฝั่ง</span></h2>
+<p>คิวแบบตารางและแผงตรวจด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="service" data-catalog-item>
+<a href="examples/UI11.html" class="card-link">
+<img class="layout-shot" src="previews/UI11.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI11</span><h2>เลือกบริการ<span>รางนำทาง</span></h2>
+<p>แถบนำทางประจำด้านซ้ายและพื้นที่ทำงานเต็มแนวขวา</p>
+</a></li><li class="catalog-card" data-category="queue" data-catalog-item>
+<a href="examples/UI17.html" class="card-link">
+<img class="layout-shot" src="previews/UI17.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI17</span><h2>คิวอนุมัติ<span>ลำดับแนวตั้ง</span></h2>
+<p>หน้าอ่านแนวตั้ง ไล่เรื่องจากรายการไปยังขั้นถัดไป</p>
+</a></li><li class="catalog-card" data-category="operations" data-catalog-item>
+<a href="examples/UI23.html" class="card-link">
+<img class="layout-shot" src="previews/UI23.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI23</span><h2>แดชบอร์ดงาน<span>มุมมองแบบกระดาน</span></h2>
+<p>บล็อกเปรียบเทียบเป็นกระดานและสรุปรายละเอียดข้างกัน</p>
+</a></li><li class="catalog-card" data-category="search" data-catalog-item>
+<a href="examples/UI29.html" class="card-link">
+<img class="layout-shot" src="previews/UI29.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI29</span><h2>ค้นวัสดุ<span>รายละเอียดเป็นหลัก</span></h2>
+<p>เปิดที่รายละเอียดขนาดใหญ่และใช้ดัชนีรายการด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="request" data-catalog-item>
+<a href="examples/UI35.html" class="card-link">
+<img class="layout-shot" src="previews/UI35.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI35</span><h2>ฟอร์มคำขอ<span>เปิดรายละเอียดเป็นชั้น</span></h2>
+<p>หน้าค้นหาเต็มความกว้างและเปิดหน้าต่างทำรายการเมื่อเลือก</p>
+</a></li><li class="catalog-card" data-category="service" data-catalog-item>
+<a href="examples/UI06.html" class="card-link">
+<img class="layout-shot" src="previews/UI06.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI06</span><h2>เลือกบริการ<span>มุมมองสองฝั่ง</span></h2>
+<p>คิวแบบตารางและแผงตรวจด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="queue" data-catalog-item>
+<a href="examples/UI12.html" class="card-link">
+<img class="layout-shot" src="previews/UI12.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI12</span><h2>คิวอนุมัติ<span>รางนำทาง</span></h2>
+<p>แถบนำทางประจำด้านซ้ายและพื้นที่ทำงานเต็มแนวขวา</p>
+</a></li><li class="catalog-card" data-category="operations" data-catalog-item>
+<a href="examples/UI18.html" class="card-link">
+<img class="layout-shot" src="previews/UI18.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI18</span><h2>แดชบอร์ดงาน<span>ลำดับแนวตั้ง</span></h2>
+<p>หน้าอ่านแนวตั้ง ไล่เรื่องจากรายการไปยังขั้นถัดไป</p>
+</a></li><li class="catalog-card" data-category="search" data-catalog-item>
+<a href="examples/UI24.html" class="card-link">
+<img class="layout-shot" src="previews/UI24.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI24</span><h2>ค้นวัสดุ<span>มุมมองแบบกระดาน</span></h2>
+<p>บล็อกเปรียบเทียบเป็นกระดานและสรุปรายละเอียดข้างกัน</p>
+</a></li><li class="catalog-card" data-category="request" data-catalog-item>
+<a href="examples/UI30.html" class="card-link">
+<img class="layout-shot" src="previews/UI30.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI30</span><h2>ฟอร์มคำขอ<span>รายละเอียดเป็นหลัก</span></h2>
+<p>เปิดที่รายละเอียดขนาดใหญ่และใช้ดัชนีรายการด้านข้าง</p>
+</a></li><li class="catalog-card" data-category="detail" data-catalog-item>
+<a href="examples/UI36.html" class="card-link">
+<img class="layout-shot" src="previews/UI36.png" width="560" height="370" alt="" loading="lazy" decoding="async">
+<span class="card-id">UI36</span><h2>รายละเอียดทรัพย์สิน<span>เปิดรายละเอียดเป็นชั้น</span></h2>
+<p>หน้าค้นหาเต็มความกว้างและเปิดหน้าต่างทำรายการเมื่อเลือก</p>
+</a></li></ul>
+<p data-catalog-empty role="status" hidden>ไม่พบตัวอย่าง ลองเปลี่ยนคำค้นหรือเลือกทุกประเภท</p>
+</main>
+<script src="demo.js"></script>
+</body></html>

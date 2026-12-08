@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คิวอนุมัติ · เปิดรายละเอียดเป็นชั้น · UI32</title>
+<link rel="stylesheet" href="../catalog.css">
+<style>
+:root{--p-bg:#e3eeed;--p-paper:#f5fbfa;--p-ink:#1b3636;--p-accent:#225654;--p-muted:#456663;--p-border:#aec8c5;--s-page:var(--p-bg);--s-surface:var(--p-paper);--s-foreground:var(--p-ink);--s-action:var(--p-accent);--s-muted:var(--p-muted);--s-border:var(--p-border);--button-fill:var(--s-action);--display:var(--font-display);--radius:8px;--row-pad:.9rem;}
+</style></head>
+<body data-layout="dialog" data-kind="queue">
+<a class="skip" href="#main">ข้ามไปยังงานหลัก</a>
+<header class="example-nav"><a href="../index.html">คลังตัวอย่าง UI</a>
+<a class="choose" href="../index.html?selected=UI32#selection">เลือก UI32</a></header>
+<main id="main" class="example">
+<div class="catalog-search-hero"><header class="workspace-heading"><div><h1>คิวอนุมัติ</h1>
+<p>ตรวจรายการและอนุมัติคำขอ <span class="sample">ข้อมูลจำลอง</span></p></div><span class="example-id">UI32</span></header></div><section class="worklist" aria-labelledby="list-heading">
+<h2 id="list-heading">คำขอที่ต้องตรวจ</h2>
+<div class="filters"><div class="facet"><label for="record-search">ค้นหารายการ</label><input id="record-search" name="query" type="search" autocomplete="off" placeholder="พิมพ์ชื่อหรือรหัส…"></div><label for="state-filter">สถานะ</label><select id="state-filter" name="state"><option value="">ทั้งหมด</option><option value="รอตรวจ">รอตรวจ</option><option value="อนุมัติแล้ว">อนุมัติแล้ว</option></select></div>
+<ul class="records" data-records><li data-record data-state="รอตรวจ"><button type="button" class="record" data-open="0" aria-pressed="true"><span class="record-code">PO-01</span><span class="record-text"><strong>จัดซื้อวัสดุสำนักงาน</strong><span>ฝ่ายอาคาร</span></span><span class="state">รอตรวจ</span></button></li>
+<li data-record data-state="รอตรวจ"><button type="button" class="record" data-open="1" aria-pressed="false"><span class="record-code">PO-02</span><span class="record-text"><strong>ต่ออายุซอฟต์แวร์</strong><span>ฝ่ายไอที</span></span><span class="state">รอตรวจ</span></button></li>
+<li data-record data-state="อนุมัติแล้ว"><button type="button" class="record" data-open="2" aria-pressed="false"><span class="record-code">PO-03</span><span class="record-text"><strong>ซ่อมเครื่องปรับอากาศ</strong><span>ฝ่ายบริการ</span></span><span class="state">อนุมัติแล้ว</span></button></li>
+<li data-record data-state="รอตรวจ"><button type="button" class="record" data-open="3" aria-pressed="false"><span class="record-code">PO-04</span><span class="record-text"><strong>เบิกอุปกรณ์ประชุม</strong><span>ฝ่ายจัดซื้อ</span></span><span class="state">รอตรวจ</span></button></li></ul>
+<div data-empty hidden><p role="status">ไม่พบรายการที่ตรงกับเงื่อนไข</p><button type="button" data-reset>ล้างตัวกรอง</button></div>
+</section><section class="open-instructions"><p>เลือกรายการเพื่อเปิดรายละเอียด</p></section><dialog data-detail aria-labelledby="record-heading">
+<form method="dialog" class="close-form"><button type="submit">ปิดรายละเอียด</button></form><h2 id="record-heading" tabindex="-1" data-heading>จัดซื้อวัสดุสำนักงาน</h2>
+<p class="detail-meta" data-summary>ฝ่ายอาคาร <span data-detail-state>รอตรวจ</span></p>
+<button class="primary" type="button" data-action>อนุมัติรายการตัวอย่าง</button><p data-result role="status" class="result"></p></dialog><details class="provenance"><summary id="notes-heading">ที่มาของแบบและแนวทางที่ใช้</summary><ul><li><strong>ui-ux-pro-max</strong> ค้น «keyboard focus modal» ด้วย --domain ux ได้ Focus States และใช้ตามงาน «ตรวจรายการและอนุมัติคำขอ»</li><li><strong>hallmark</strong> ใช้ เปิดรายละเอียดเป็นชั้น จากงานของผู้ใช้ และให้ control บนหน้าจอคือตัวอย่างที่ทดลองได้</li><li><strong>impeccable</strong> ตรวจลำดับข้อมูล ข้อความปุ่ม สถานะว่าง และการตอบสนองบนจอแคบจากหน้า HTML</li><li><strong>design-system</strong> จัด CSS variables สามระดับจากสีพื้นฐาน ผ่านบทบาท surface/action สู่ token ของปุ่ม</li></ul></details>
+</main>
+<script src="../demo.js"></script>
+</body>
+</html>

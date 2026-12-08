@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายละเอียดทรัพย์สิน · เปิดรายละเอียดเป็นชั้น · UI36</title>
+<link rel="stylesheet" href="../catalog.css">
+<style>
+:root{--p-bg:#e3eeed;--p-paper:#f5fbfa;--p-ink:#1b3636;--p-accent:#225654;--p-muted:#456663;--p-border:#aec8c5;--s-page:var(--p-bg);--s-surface:var(--p-paper);--s-foreground:var(--p-ink);--s-action:var(--p-accent);--s-muted:var(--p-muted);--s-border:var(--p-border);--button-fill:var(--s-action);--display:var(--font-display);--radius:11px;--row-pad:.9rem;}
+</style></head>
+<body data-layout="dialog" data-kind="detail">
+<a class="skip" href="#main">ข้ามไปยังงานหลัก</a>
+<header class="example-nav"><a href="../index.html">คลังตัวอย่าง UI</a>
+<a class="choose" href="../index.html?selected=UI36#selection">เลือก UI36</a></header>
+<main id="main" class="example">
+<div class="catalog-search-hero"><header class="workspace-heading"><div><h1>รายละเอียดทรัพย์สิน</h1>
+<p>เลือกทรัพย์สินแล้วสลับข้อมูลกับประวัติ <span class="sample">ข้อมูลจำลอง</span></p></div><span class="example-id">UI36</span></header></div><section class="worklist" aria-labelledby="list-heading">
+<h2 id="list-heading">ทะเบียนทรัพย์สิน</h2>
+<div class="filters"><div class="facet"><label for="record-search">ค้นหารายการ</label><input id="record-search" name="query" type="search" autocomplete="off" placeholder="พิมพ์ชื่อหรือรหัส…"></div></div>
+<ul class="records" data-records><li data-record data-state="ใช้งาน"><button type="button" class="record" data-open="0" aria-pressed="true"><span class="record-code">AS-01</span><span class="record-text"><strong>เครื่องพิมพ์ PR-014</strong><span>อาคาร A</span></span><span class="state">ใช้งาน</span></button></li>
+<li data-record data-state="รอตรวจ"><button type="button" class="record" data-open="1" aria-pressed="false"><span class="record-code">AS-02</span><span class="record-text"><strong>จอประชุม AV-008</strong><span>อาคาร B</span></span><span class="state">รอตรวจ</span></button></li>
+<li data-record data-state="ใช้งาน"><button type="button" class="record" data-open="2" aria-pressed="false"><span class="record-code">AS-03</span><span class="record-text"><strong>สวิตช์เครือข่าย NT-032</strong><span>ห้องระบบ</span></span><span class="state">ใช้งาน</span></button></li>
+<li data-record data-state="ซ่อมอยู่"><button type="button" class="record" data-open="3" aria-pressed="false"><span class="record-code">AS-04</span><span class="record-text"><strong>รถเข็น WH-107</strong><span>คลังกลาง</span></span><span class="state">ซ่อมอยู่</span></button></li></ul>
+<div data-empty hidden><p role="status">ไม่พบรายการที่ตรงกับเงื่อนไข</p><button type="button" data-reset>ล้างตัวกรอง</button></div>
+</section><section class="open-instructions"><p>เลือกรายการเพื่อเปิดรายละเอียด</p></section><dialog data-detail aria-labelledby="record-heading">
+<form method="dialog" class="close-form"><button type="submit">ปิดรายละเอียด</button></form><h2 id="record-heading" tabindex="-1" data-heading>เครื่องพิมพ์ PR-014</h2>
+<p class="detail-meta" data-summary>อาคาร A <span data-detail-state>ใช้งาน</span></p>
+<div class="segmented" role="group" aria-label="มุมมองข้อมูล">
+<button type="button" data-tab="summary" aria-pressed="true">ข้อมูล</button>
+<button type="button" data-tab="history" aria-pressed="false">ประวัติ</button></div>
+<p data-history hidden>บันทึกตัวอย่าง · ตรวจสภาพครั้งล่าสุดและส่งต่อให้ผู้ดูแลอาคาร</p><p data-result role="status" class="result"></p></dialog><details class="provenance"><summary id="notes-heading">ที่มาของแบบและแนวทางที่ใช้</summary><ul><li><strong>ui-ux-pro-max</strong> ค้น «visible focus details disclosure» ด้วย --domain ux ได้ Focus States และใช้ตามงาน «เลือกทรัพย์สินแล้วสลับข้อมูลกับประวัติ»</li><li><strong>hallmark</strong> ใช้ เปิดรายละเอียดเป็นชั้น จากงานของผู้ใช้ และให้ control บนหน้าจอคือตัวอย่างที่ทดลองได้</li><li><strong>web-design-guidelines</strong> ตรวจ semantic HTML, label, focus-visible และพื้นที่ที่เลื่อนได้ตาม Web Interface Guidelines</li><li><strong>ui-styling</strong> ประยุกต์หลัก component states และ focus ด้วย native HTML/CSS</li></ul></details>
+</main>
+<script src="../demo.js"></script>
+</body>
+</html>

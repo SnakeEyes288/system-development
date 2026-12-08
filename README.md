@@ -17,7 +17,7 @@
 4. **Zero-Docker Dev Policy**:
    - แยก Domain ด้วย Repository/Adapter Pattern พร้อม Mock Adapter ในตัว รันเทสท์ในเครื่องได้ 100% Offline ไม่ต้องเปิด Docker
 5. **การออกแบบและพัฒนา UI**
-   - งานออกแบบโครงหน้าใช้ Skill 10 ตัวจัดเป็น [36 ชุด](references/ui-matrix.md) ทำแบบทดลองครบก่อนคัด 3–4 ต้นแบบสำหรับ G2 งาน UI เฉพาะจุดใช้ [คู่มือ UI](references/ui-workflow.md) ตามส่วนที่เปลี่ยน
+   - เปิด [คลัง UI01–UI36](assets/ui-catalog/index.html) เพื่อทดลองและเลือกต้นแบบ ดู [วิธีนำไปใช้กับโปรเจกต์](references/ui-catalog.md)
 6. **OWASP Security Scanner (`scripts/security_audit.py`)**:
    - สแกนหา Hardcoded Secrets และช่องโหว่ OWASP Top 10 พร้อมระบบ Redaction ซ่อนรหัสผ่านในผลรายงาน
 7. **Production Verification (`scripts/verify_delivery.py`)**:

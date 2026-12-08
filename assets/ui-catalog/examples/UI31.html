@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลือกบริการ · เปิดรายละเอียดเป็นชั้น · UI31</title>
+<link rel="stylesheet" href="../catalog.css">
+<style>
+:root{--p-bg:#e3eeed;--p-paper:#f5fbfa;--p-ink:#1b3636;--p-accent:#225654;--p-muted:#456663;--p-border:#aec8c5;--s-page:var(--p-bg);--s-surface:var(--p-paper);--s-foreground:var(--p-ink);--s-action:var(--p-accent);--s-muted:var(--p-muted);--s-border:var(--p-border);--button-fill:var(--s-action);--display:var(--font-display);--radius:3px;--row-pad:.9rem;}
+</style></head>
+<body data-layout="dialog" data-kind="service">
+<a class="skip" href="#main">ข้ามไปยังงานหลัก</a>
+<header class="example-nav"><a href="../index.html">คลังตัวอย่าง UI</a>
+<a class="choose" href="../index.html?selected=UI31#selection">เลือก UI31</a></header>
+<main id="main" class="example">
+<div class="catalog-search-hero"><header class="workspace-heading"><div><h1>เลือกบริการ</h1>
+<p>เปรียบเทียบบริการและเลือกช่วงเวลาทดลอง <span class="sample">ข้อมูลจำลอง</span></p></div><span class="example-id">UI31</span></header></div><section class="worklist" aria-labelledby="list-heading">
+<h2 id="list-heading">บริการที่นัดได้</h2>
+<div class="filters"></div>
+<ul class="records" data-records><li data-record data-state="ออนไลน์"><button type="button" class="record" data-open="0" aria-pressed="true"><span class="record-code">SV-01</span><span class="record-text"><strong>ขอคำปรึกษาโครงการ</strong><span>เตรียมโจทย์และเอกสารประกอบ</span></span><span class="state">ออนไลน์</span></button></li>
+<li data-record data-state="ที่สำนักงาน"><button type="button" class="record" data-open="1" aria-pressed="false"><span class="record-code">SV-02</span><span class="record-text"><strong>นัดตรวจเอกสาร</strong><span>นำเอกสารต้นฉบับฝั่งผู้ยื่น</span></span><span class="state">ที่สำนักงาน</span></button></li>
+<li data-record data-state="ออนไลน์"><button type="button" class="record" data-open="2" aria-pressed="false"><span class="record-code">SV-03</span><span class="record-text"><strong>นัดติดต่อเจ้าหน้าที่</strong><span>สอบถามการติดตามงาน</span></span><span class="state">ออนไลน์</span></button></li>
+<li data-record data-state="ที่สำนักงาน"><button type="button" class="record" data-open="3" aria-pressed="false"><span class="record-code">SV-04</span><span class="record-text"><strong>นัดรับเอกสาร</strong><span>เตรียมเลขอ้างอิงคำขอ</span></span><span class="state">ที่สำนักงาน</span></button></li></ul>
+<div data-empty hidden><p role="status">ไม่พบรายการที่ตรงกับเงื่อนไข</p><button type="button" data-reset>ล้างตัวกรอง</button></div>
+</section><section class="open-instructions"><p>เลือกรายการเพื่อเปิดรายละเอียด</p></section><dialog data-detail aria-labelledby="record-heading">
+<form method="dialog" class="close-form"><button type="submit">ปิดรายละเอียด</button></form><h2 id="record-heading" tabindex="-1" data-heading>ขอคำปรึกษาโครงการ</h2>
+<p class="detail-meta" data-summary>เตรียมโจทย์และเอกสารประกอบ <span data-detail-state>ออนไลน์</span></p>
+<form data-book><label for="slot">ช่วงเวลาทดลอง</label>
+<select name="slot" id="slot"><option>รอบเช้า</option><option>รอบบ่าย</option></select>
+<button class="primary" type="submit">เลือกช่วงเวลา</button></form><p data-result role="status" class="result"></p></dialog><details class="provenance"><summary id="notes-heading">ที่มาของแบบและแนวทางที่ใช้</summary><ul><li><strong>ui-ux-pro-max</strong> ค้น «accessible button labels» ด้วย --domain ux ได้ Form Labels และใช้ตามงาน «เปรียบเทียบบริการและเลือกช่วงเวลาทดลอง»</li><li><strong>hallmark</strong> ใช้ เปิดรายละเอียดเป็นชั้น จากงานของผู้ใช้ และให้ control บนหน้าจอคือตัวอย่างที่ทดลองได้</li><li><strong>impeccable</strong> ตรวจลำดับข้อมูล ข้อความปุ่ม สถานะว่าง และการตอบสนองบนจอแคบจากหน้า HTML</li><li><strong>design</strong> ใช้สีเน้นเดียวเป็นภาษาภาพ และประกาศบทบาทสีพื้นผิว/ปุ่มที่นำไปใช้จริง</li></ul></details>
+</main>
+<script src="../demo.js"></script>
+</body>
+</html>

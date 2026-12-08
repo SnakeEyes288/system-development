@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ค้นวัสดุ · รายละเอียดเป็นหลัก · UI29</title>
+<link rel="stylesheet" href="../catalog.css">
+<style>
+:root{--p-bg:#e8e5ef;--p-paper:#faf8ff;--p-ink:#332a45;--p-accent:#534070;--p-muted:#5d4e6f;--p-border:#c4b9d1;--s-page:var(--p-bg);--s-surface:var(--p-paper);--s-foreground:var(--p-ink);--s-action:var(--p-accent);--s-muted:var(--p-muted);--s-border:var(--p-border);--button-fill:var(--s-action);--display:var(--font-body);--radius:8px;--row-pad:1.35rem;}
+</style></head>
+<body data-layout="focus" data-kind="search">
+<a class="skip" href="#main">ข้ามไปยังงานหลัก</a>
+<header class="example-nav"><a href="../index.html">คลังตัวอย่าง UI</a>
+<a class="choose" href="../index.html?selected=UI29#selection">เลือก UI29</a></header>
+<main id="main" class="example">
+<header class="workspace-heading"><div><h1>ค้นวัสดุ</h1>
+<p>ค้นตามชื่อแล้วเปิดดูตำแหน่งจัดเก็บ <span class="sample">ข้อมูลจำลอง</span></p></div><span class="example-id">UI29</span></header><div class="workspace"><div class="focus-main"><section class="inspection" id="details" aria-labelledby="record-heading" data-detail><h2 id="record-heading" tabindex="-1" data-heading>สาย HDMI</h2>
+<p class="detail-meta" data-summary>ชั้น A2 <span data-detail-state>พร้อมเบิก</span></p>
+<button class="primary" type="button" data-action>บันทึกรายการตัวอย่าง</button><p data-result role="status" class="result"></p></section></div><aside aria-label="รายการอ้างอิง"><section class="worklist" aria-labelledby="list-heading">
+<h2 id="list-heading">ผลการค้นหา</h2>
+<div class="filters"><div class="facet"><label for="record-search">ค้นหารายการ</label><input id="record-search" name="query" type="search" autocomplete="off" placeholder="พิมพ์ชื่อหรือรหัส…"></div><label for="state-filter">สถานะ</label><select id="state-filter" name="state"><option value="">ทั้งหมด</option><option value="พร้อมเบิก">พร้อมเบิก</option><option value="รอเติม">รอเติม</option></select></div>
+<ul class="records" data-records><li data-record data-state="พร้อมเบิก"><button type="button" class="record" data-open="0" aria-pressed="true"><span class="record-code">ST-01</span><span class="record-text"><strong>สาย HDMI</strong><span>ชั้น A2</span></span><span class="state">พร้อมเบิก</span></button></li>
+<li data-record data-state="พร้อมเบิก"><button type="button" class="record" data-open="1" aria-pressed="false"><span class="record-code">ST-02</span><span class="record-text"><strong>ป้ายติดแฟ้ม</strong><span>ชั้น B1</span></span><span class="state">พร้อมเบิก</span></button></li>
+<li data-record data-state="รอเติม"><button type="button" class="record" data-open="2" aria-pressed="false"><span class="record-code">ST-03</span><span class="record-text"><strong>กล่องเก็บสาย</strong><span>ชั้น A3</span></span><span class="state">รอเติม</span></button></li>
+<li data-record data-state="พร้อมเบิก"><button type="button" class="record" data-open="3" aria-pressed="false"><span class="record-code">ST-04</span><span class="record-text"><strong>ขาตั้งจอ</strong><span>ชั้น C1</span></span><span class="state">พร้อมเบิก</span></button></li></ul>
+<div data-empty hidden><p role="status">ไม่พบรายการที่ตรงกับเงื่อนไข</p><button type="button" data-reset>ล้างตัวกรอง</button></div>
+</section></aside></div><details class="provenance"><summary id="notes-heading">ที่มาของแบบและแนวทางที่ใช้</summary><ul><li><strong>ui-ux-pro-max</strong> ค้น «search results empty state» ด้วย --domain ux ได้ No Results และใช้ตามงาน «ค้นตามชื่อแล้วเปิดดูตำแหน่งจัดเก็บ»</li><li><strong>design-taste-frontend</strong> กำหนดหน้าซอฟต์แวร์จากงาน «ค้นตามชื่อแล้วเปิดดูตำแหน่งจัดเก็บ» และวางปุ่มหลักใกล้ข้อมูลที่ใช้ตัดสินใจ</li><li><strong>web-design-guidelines</strong> ตรวจ semantic HTML, label, focus-visible และพื้นที่ที่เลื่อนได้ตาม Web Interface Guidelines</li><li><strong>design-system</strong> จัด CSS variables สามระดับจากสีพื้นฐาน ผ่านบทบาท surface/action สู่ token ของปุ่ม</li></ul></details>
+</main>
+<script src="../demo.js"></script>
+</body>
+</html>

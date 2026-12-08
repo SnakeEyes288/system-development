@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายละเอียดทรัพย์สิน · รางนำทาง · UI10</title>
+<link rel="stylesheet" href="../catalog.css">
+<style>
+:root{--p-bg:#ede7db;--p-paper:#fcf9f0;--p-ink:#392f24;--p-accent:#6a492c;--p-muted:#655444;--p-border:#cbbba7;--s-page:var(--p-bg);--s-surface:var(--p-paper);--s-foreground:var(--p-ink);--s-action:var(--p-accent);--s-muted:var(--p-muted);--s-border:var(--p-border);--button-fill:var(--s-action);--display:var(--font-body);--radius:3px;--row-pad:1.35rem;}
+</style></head>
+<body data-layout="rail" data-kind="detail">
+<a class="skip" href="#main">ข้ามไปยังงานหลัก</a>
+<header class="example-nav"><a href="../index.html">คลังตัวอย่าง UI</a>
+<a class="choose" href="../index.html?selected=UI10#selection">เลือก UI10</a></header>
+<main id="main" class="example">
+<div class="rail-shell"><aside class="rail-column"><header class="workspace-heading"><div><h1>รายละเอียดทรัพย์สิน</h1>
+<p>เลือกทรัพย์สินแล้วสลับข้อมูลกับประวัติ <span class="sample">ข้อมูลจำลอง</span></p></div><span class="example-id">UI10</span></header><nav class="side-nav" aria-label="ทางลัด">
+<a href="#list-heading">ทะเบียนทรัพย์สิน</a><a href="#details">รายละเอียด</a><a href="#notes-heading">ที่มาของแบบ</a></nav></aside><div class="rail-content"><section class="worklist" aria-labelledby="list-heading">
+<h2 id="list-heading">ทะเบียนทรัพย์สิน</h2>
+<div class="filters"><div class="facet"><label for="record-search">ค้นหารายการ</label><input id="record-search" name="query" type="search" autocomplete="off" placeholder="พิมพ์ชื่อหรือรหัส…"></div></div>
+<ul class="records" data-records><li data-record data-state="ใช้งาน"><button type="button" class="record" data-open="0" aria-pressed="true"><span class="record-code">AS-01</span><span class="record-text"><strong>เครื่องพิมพ์ PR-014</strong><span>อาคาร A</span></span><span class="state">ใช้งาน</span></button></li>
+<li data-record data-state="รอตรวจ"><button type="button" class="record" data-open="1" aria-pressed="false"><span class="record-code">AS-02</span><span class="record-text"><strong>จอประชุม AV-008</strong><span>อาคาร B</span></span><span class="state">รอตรวจ</span></button></li>
+<li data-record data-state="ใช้งาน"><button type="button" class="record" data-open="2" aria-pressed="false"><span class="record-code">AS-03</span><span class="record-text"><strong>สวิตช์เครือข่าย NT-032</strong><span>ห้องระบบ</span></span><span class="state">ใช้งาน</span></button></li>
+<li data-record data-state="ซ่อมอยู่"><button type="button" class="record" data-open="3" aria-pressed="false"><span class="record-code">AS-04</span><span class="record-text"><strong>รถเข็น WH-107</strong><span>คลังกลาง</span></span><span class="state">ซ่อมอยู่</span></button></li></ul>
+<div data-empty hidden><p role="status">ไม่พบรายการที่ตรงกับเงื่อนไข</p><button type="button" data-reset>ล้างตัวกรอง</button></div>
+</section><section class="inspection" id="details" aria-labelledby="record-heading" data-detail><h2 id="record-heading" tabindex="-1" data-heading>เครื่องพิมพ์ PR-014</h2>
+<p class="detail-meta" data-summary>อาคาร A <span data-detail-state>ใช้งาน</span></p>
+<div class="segmented" role="group" aria-label="มุมมองข้อมูล">
+<button type="button" data-tab="summary" aria-pressed="true">ข้อมูล</button>
+<button type="button" data-tab="history" aria-pressed="false">ประวัติ</button></div>
+<p data-history hidden>บันทึกตัวอย่าง · ตรวจสภาพครั้งล่าสุดและส่งต่อให้ผู้ดูแลอาคาร</p><p data-result role="status" class="result"></p></section><details class="provenance"><summary id="notes-heading">ที่มาของแบบและแนวทางที่ใช้</summary><ul><li><strong>ui-ux-designer</strong> กำหนดเส้นทาง «เลือกทรัพย์สินแล้วสลับข้อมูลกับประวัติ» แล้วแสดงผลหลังเลือกด้วยข้อความสถานะในหน้า</li><li><strong>design-taste-frontend</strong> กำหนดหน้าซอฟต์แวร์จากงาน «เลือกทรัพย์สินแล้วสลับข้อมูลกับประวัติ» และวางปุ่มหลักใกล้ข้อมูลที่ใช้ตัดสินใจ</li><li><strong>web-design-guidelines</strong> ตรวจ semantic HTML, label, focus-visible และพื้นที่ที่เลื่อนได้ตาม Web Interface Guidelines</li><li><strong>design</strong> ใช้สีเน้นเดียวเป็นภาษาภาพ และประกาศบทบาทสีพื้นผิว/ปุ่มที่นำไปใช้จริง</li></ul></details></div></div>
+</main>
+<script src="../demo.js"></script>
+</body>
+</html>

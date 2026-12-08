@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แดชบอร์ดงาน · เปิดรายละเอียดเป็นชั้น · UI33</title>
+<link rel="stylesheet" href="../catalog.css">
+<style>
+:root{--p-bg:#e3eeed;--p-paper:#f5fbfa;--p-ink:#1b3636;--p-accent:#225654;--p-muted:#456663;--p-border:#aec8c5;--s-page:var(--p-bg);--s-surface:var(--p-paper);--s-foreground:var(--p-ink);--s-action:var(--p-accent);--s-muted:var(--p-muted);--s-border:var(--p-border);--button-fill:var(--s-action);--display:var(--font-display);--radius:11px;--row-pad:.9rem;}
+</style></head>
+<body data-layout="dialog" data-kind="operations">
+<a class="skip" href="#main">ข้ามไปยังงานหลัก</a>
+<header class="example-nav"><a href="../index.html">คลังตัวอย่าง UI</a>
+<a class="choose" href="../index.html?selected=UI33#selection">เลือก UI33</a></header>
+<main id="main" class="example">
+<div class="catalog-search-hero"><header class="workspace-heading"><div><h1>แดชบอร์ดงาน</h1>
+<p>ติดตามงานค้างตามทีมและสถานะ <span class="sample">ข้อมูลจำลอง</span></p></div><span class="example-id">UI33</span></header><div class="work-states" role="group" aria-label="กรองงานตามสถานะ"><button type="button" data-state-shortcut="กำลังทำ" aria-pressed="false"><strong>1</strong><span>กำลังทำ</span></button><button type="button" data-state-shortcut="รอเริ่ม" aria-pressed="false"><strong>2</strong><span>รอเริ่ม</span></button><button type="button" data-state-shortcut="เสร็จแล้ว" aria-pressed="false"><strong>1</strong><span>เสร็จแล้ว</span></button></div></div><section class="worklist" aria-labelledby="list-heading">
+<h2 id="list-heading">งานตามสถานะ</h2>
+<div class="filters"><div class="facet"><label for="record-search">ค้นหารายการ</label><input id="record-search" name="query" type="search" autocomplete="off" placeholder="พิมพ์ชื่อหรือรหัส…"></div><label for="state-filter">สถานะ</label><select id="state-filter" name="state"><option value="">ทั้งหมด</option><option value="กำลังทำ">กำลังทำ</option><option value="รอเริ่ม">รอเริ่ม</option><option value="เสร็จแล้ว">เสร็จแล้ว</option></select></div><p class="visible-count" data-count role="status"></p>
+<ul class="records" data-records><li data-record data-state="กำลังทำ"><button type="button" class="record" data-open="0" aria-pressed="true"><span class="record-code">OP-01</span><span class="record-text"><strong>ตรวจระบบไฟฟ้า</strong><span>ทีมอาคาร</span></span><span class="state">กำลังทำ</span></button></li>
+<li data-record data-state="รอเริ่ม"><button type="button" class="record" data-open="1" aria-pressed="false"><span class="record-code">OP-02</span><span class="record-text"><strong>จัดคิวส่งวัสดุ</strong><span>ทีมคลัง</span></span><span class="state">รอเริ่ม</span></button></li>
+<li data-record data-state="เสร็จแล้ว"><button type="button" class="record" data-open="2" aria-pressed="false"><span class="record-code">OP-03</span><span class="record-text"><strong>ทดสอบระบบสำรอง</strong><span>ทีมไอที</span></span><span class="state">เสร็จแล้ว</span></button></li>
+<li data-record data-state="รอเริ่ม"><button type="button" class="record" data-open="3" aria-pressed="false"><span class="record-code">OP-04</span><span class="record-text"><strong>สำรวจพื้นที่ซ่อม</strong><span>ทีมอาคาร</span></span><span class="state">รอเริ่ม</span></button></li></ul>
+<div data-empty hidden><p role="status">ไม่พบรายการที่ตรงกับเงื่อนไข</p><button type="button" data-reset>ล้างตัวกรอง</button></div>
+</section><section class="open-instructions"><p>เลือกรายการเพื่อเปิดรายละเอียด</p></section><dialog data-detail aria-labelledby="record-heading">
+<form method="dialog" class="close-form"><button type="submit">ปิดรายละเอียด</button></form><h2 id="record-heading" tabindex="-1" data-heading>ตรวจระบบไฟฟ้า</h2>
+<p class="detail-meta" data-summary>ทีมอาคาร <span data-detail-state>กำลังทำ</span></p>
+<button class="primary" type="button" data-action>บันทึกรายการตัวอย่าง</button><p data-result role="status" class="result"></p></dialog><details class="provenance"><summary id="notes-heading">ที่มาของแบบและแนวทางที่ใช้</summary><ul><li><strong>ui-ux-pro-max</strong> ค้น «filter empty state» ด้วย --domain ux ได้ Empty States และใช้ตามงาน «ติดตามงานค้างตามทีมและสถานะ»</li><li><strong>hallmark</strong> ใช้ เปิดรายละเอียดเป็นชั้น จากงานของผู้ใช้ และให้ control บนหน้าจอคือตัวอย่างที่ทดลองได้</li><li><strong>impeccable</strong> ตรวจลำดับข้อมูล ข้อความปุ่ม สถานะว่าง และการตอบสนองบนจอแคบจากหน้า HTML</li><li><strong>ui-styling</strong> ประยุกต์หลัก component states และ focus ด้วย native HTML/CSS</li></ul></details>
+</main>
+<script src="../demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลือกบริการ · ลำดับแนวตั้ง · UI16</title>
+<link rel="stylesheet" href="../catalog.css">
+<style>
+:root{--p-bg:#e6edf3;--p-paper:#f8fbfe;--p-ink:#182b3d;--p-accent:#264869;--p-muted:#445e72;--p-border:#acbed0;--s-page:var(--p-bg);--s-surface:var(--p-paper);--s-foreground:var(--p-ink);--s-action:var(--p-accent);--s-muted:var(--p-muted);--s-border:var(--p-border);--button-fill:var(--s-action);--display:var(--font-display);--radius:3px;--row-pad:.9rem;}
+</style></head>
+<body data-layout="stack" data-kind="service">
+<a class="skip" href="#main">ข้ามไปยังงานหลัก</a>
+<header class="example-nav"><a href="../index.html">คลังตัวอย่าง UI</a>
+<a class="choose" href="../index.html?selected=UI16#selection">เลือก UI16</a></header>
+<main id="main" class="example">
+<div class="stack-shell"><header class="workspace-heading"><div><h1>เลือกบริการ</h1>
+<p>เปรียบเทียบบริการและเลือกช่วงเวลาทดลอง <span class="sample">ข้อมูลจำลอง</span></p></div><span class="example-id">UI16</span></header><div class="workspace"><section class="worklist" aria-labelledby="list-heading">
+<h2 id="list-heading">บริการที่นัดได้</h2>
+<div class="filters"></div>
+<ul class="records" data-records><li data-record data-state="ออนไลน์"><button type="button" class="record" data-open="0" aria-pressed="true"><span class="record-code">SV-01</span><span class="record-text"><strong>ขอคำปรึกษาโครงการ</strong><span>เตรียมโจทย์และเอกสารประกอบ</span></span><span class="state">ออนไลน์</span></button></li>
+<li data-record data-state="ที่สำนักงาน"><button type="button" class="record" data-open="1" aria-pressed="false"><span class="record-code">SV-02</span><span class="record-text"><strong>นัดตรวจเอกสาร</strong><span>นำเอกสารต้นฉบับฝั่งผู้ยื่น</span></span><span class="state">ที่สำนักงาน</span></button></li>
+<li data-record data-state="ออนไลน์"><button type="button" class="record" data-open="2" aria-pressed="false"><span class="record-code">SV-03</span><span class="record-text"><strong>นัดติดต่อเจ้าหน้าที่</strong><span>สอบถามการติดตามงาน</span></span><span class="state">ออนไลน์</span></button></li>
+<li data-record data-state="ที่สำนักงาน"><button type="button" class="record" data-open="3" aria-pressed="false"><span class="record-code">SV-04</span><span class="record-text"><strong>นัดรับเอกสาร</strong><span>เตรียมเลขอ้างอิงคำขอ</span></span><span class="state">ที่สำนักงาน</span></button></li></ul>
+<div data-empty hidden><p role="status">ไม่พบรายการที่ตรงกับเงื่อนไข</p><button type="button" data-reset>ล้างตัวกรอง</button></div>
+</section><section class="inspection" id="details" aria-labelledby="record-heading" data-detail><h2 id="record-heading" tabindex="-1" data-heading>ขอคำปรึกษาโครงการ</h2>
+<p class="detail-meta" data-summary>เตรียมโจทย์และเอกสารประกอบ <span data-detail-state>ออนไลน์</span></p>
+<form data-book><label for="slot">ช่วงเวลาทดลอง</label>
+<select name="slot" id="slot"><option>รอบเช้า</option><option>รอบบ่าย</option></select>
+<button class="primary" type="submit">เลือกช่วงเวลา</button></form><p data-result role="status" class="result"></p></section></div><details class="provenance"><summary id="notes-heading">ที่มาของแบบและแนวทางที่ใช้</summary><ul><li><strong>ui-ux-designer</strong> กำหนดเส้นทาง «เปรียบเทียบบริการและเลือกช่วงเวลาทดลอง» แล้วแสดงผลหลังเลือกด้วยข้อความสถานะในหน้า</li><li><strong>hallmark</strong> ใช้ ลำดับแนวตั้ง จากงานของผู้ใช้ และให้ control บนหน้าจอคือตัวอย่างที่ทดลองได้</li><li><strong>web-design-guidelines</strong> ตรวจ semantic HTML, label, focus-visible และพื้นที่ที่เลื่อนได้ตาม Web Interface Guidelines</li><li><strong>design</strong> ใช้สีเน้นเดียวเป็นภาษาภาพ และประกาศบทบาทสีพื้นผิว/ปุ่มที่นำไปใช้จริง</li></ul></details></div>
+</main>
+<script src="../demo.js"></script>
+</body>
+</html>
