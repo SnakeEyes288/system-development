@@ -75,7 +75,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="node_s3" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2.5;fontColor=#f8fafc;fontStyle=1;fontSize=12;" value="3. เลือกแบบ UI&lt;div style=&quot;font-size:11px;color:#38bdf8&quot;&gt;เปิดคลัง UI01–UI36&lt;br&gt;ทดลองแล้วเลือกหนึ่งรหัส&lt;/div&gt;&lt;div style=&quot;font-size:10px;color:#94a3b8&quot;&gt;ดูหน้า UI และ G2&lt;/div&gt;" vertex="1">
+        <mxCell id="node_s3" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#1e293b;strokeColor=#38bdf8;strokeWidth=2.5;fontColor=#f8fafc;fontStyle=1;fontSize=12;" value="3. ออกแบบและตรวจ UI&lt;div style=&quot;font-size:11px;color:#38bdf8&quot;&gt;ใช้สาม Skill ตามลำดับ&lt;br&gt;ตรวจต้นแบบจริงก่อน G2&lt;/div&gt;&lt;div style=&quot;font-size:10px;color:#94a3b8&quot;&gt;ดูหน้า UI และ G2&lt;/div&gt;" vertex="1">
           <mxGeometry x="710" y="185" width="160" height="160" as="geometry" />
         </mxCell>
         <mxCell id="edge_s3_s3_5" edge="1" parent="1" source="node_s3" target="node_s3_5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;defaultLabelBackgroundColor=page;">
@@ -238,87 +238,37 @@
   </diagram>
   <diagram id="system-development-ui-g2" name="UI และ G2">
     <mxGraphModel dx="1370" dy="945" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1370" pageHeight="945" math="0" shadow="0">
-      <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="ui-title" value="&lt;b&gt;ขั้นออกแบบ UI และ Gate G2&lt;/b&gt;&lt;div style=&quot;font-size:13px;margin-top:5px;line-height:1.35&quot;&gt;เส้นทางตั้งแต่กำหนดขอบเขตจนเลือกแนวทางไปพัฒนาจริง&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#15334A;strokeColor=#15334A;fontColor=#ffffff;strokeWidth=1.6;rounded=1;arcSize=10;align=left;spacingLeft=22;fontSize=24;">
-          <mxGeometry x="44" y="32" width="1238" height="78" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-scope" value="&lt;b&gt;ขอบเขตงาน UI&lt;/b&gt;&lt;div style=&quot;font-size:13px;margin-top:5px;line-height:1.35&quot;&gt;หลังตกลงสเปก&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#d9ecf3;strokeColor=#44788d;fontColor=#102f40;strokeWidth=1.6;rhombus;">
-          <mxGeometry x="544" y="143" width="220" height="90" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-minor" value="&lt;b&gt;แก้ UI เฉพาะจุด&lt;/b&gt;&lt;div style=&quot;font-size:13px;margin-top:5px;line-height:1.35&quot;&gt;ใช้ frontend-design และ ui-ux-pro-max&lt;br&gt;ตรวจเฉพาะส่วนที่เปลี่ยนในขั้น 4.0&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#f2f5f7;strokeColor=#a8b7c2;fontColor=#223845;strokeWidth=1.6;rounded=1;arcSize=10;">
-          <mxGeometry x="44" y="286" width="292" height="90" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-experiment" value="&lt;b&gt;เปิดคลัง UI01–UI36&lt;/b&gt;&lt;div&gt;ตัวอย่างจัดไว้ล่วงหน้า ใช้ Skill 4 ตัวต่อแบบ&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#eaf4f8;strokeColor=#4b8195;fontColor=#102f40;strokeWidth=1.6;rounded=1;arcSize=10;">
-          <mxGeometry x="450" y="286" width="408" height="90" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-waive" value="&lt;b&gt;งานไม่มี UI&lt;/b&gt;&lt;div style=&quot;font-size:13px;margin-top:5px;line-height:1.35&quot;&gt;บันทึกเหตุผลและรุ่นขอบเขต&lt;br&gt;เพื่อยกเว้น G2&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#f2f5f7;strokeColor=#a8b7c2;fontColor=#223845;strokeWidth=1.6;rounded=1;arcSize=10;">
-          <mxGeometry x="956" y="286" width="326" height="90" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-combinations" value="&lt;b&gt;หนึ่ง Skill จากแต่ละกลุ่ม&lt;/b&gt;&lt;div style=&quot;font-size:13px;margin-top:5px;line-height:1.35&quot;&gt;UX และ flow 2 × ออกแบบหน้า 3&lt;br&gt;× ตรวจ UX และการเข้าถึง 2 × ระบบดีไซน์ 3&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#f2f5f7;strokeColor=#a8b7c2;fontColor=#223845;strokeWidth=1.6;rounded=1;arcSize=10;">
-          <mxGeometry x="44" y="430" width="292" height="102" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-check" value="&lt;b&gt;คลังครบและ&lt;br&gt;เปิดได้หรือยัง?&lt;/b&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#d9ecf3;strokeColor=#44788d;fontColor=#102f40;strokeWidth=1.6;rhombus;">
-          <mxGeometry x="544" y="422" width="220" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-blocked" value="&lt;b&gt;คลังไม่พร้อม&lt;/b&gt;&lt;div&gt;ตรวจไฟล์และรุ่นของคลัง&lt;br&gt;ก่อนเปิดคำขอ G2&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#fff2d6;strokeColor=#b68128;fontColor=#553b16;strokeWidth=1.6;rounded=1;arcSize=10;">
-          <mxGeometry x="956" y="422" width="326" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-preview" value="&lt;b&gt;ทดลองและเลือกจากทั้ง 36 แบบ&lt;/b&gt;&lt;div&gt;ลองงานหลักด้วยข้อมูลจำลอง&lt;br&gt;แล้วระบุหนึ่งรหัสที่ต้องการ&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#eaf4f8;strokeColor=#4b8195;fontColor=#102f40;strokeWidth=1.6;rounded=1;arcSize=10;">
-          <mxGeometry x="450" y="565" width="408" height="88" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-g2" value="&lt;b&gt;G2 อนุมัติรหัสที่เลือก&lt;/b&gt;&lt;div&gt;บันทึกรหัส UI และรุ่นคลังที่อนุมัติ&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#e8e4f8;strokeColor=#7563b0;fontColor=#30265a;strokeWidth=1.6;rounded=1;arcSize=10;">
-          <mxGeometry x="450" y="695" width="408" height="86" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-bound" value="&lt;b&gt;รุ่นที่เจ้าของงานอนุมัติ&lt;/b&gt;&lt;div&gt;ผูกกับคลังและรุ่นขอบเขตงาน&lt;br&gt;เมื่อไฟล์คลังเปลี่ยน ให้ขออนุมัติใหม่&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#f2f5f7;strokeColor=#a8b7c2;fontColor=#223845;strokeWidth=1.6;rounded=1;arcSize=10;">
-          <mxGeometry x="956" y="695" width="326" height="98" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-build" value="&lt;b&gt;ปรับแบบที่เลือกเข้ากับ production&lt;/b&gt;&lt;div&gt;ใช้ข้อมูล การโต้ตอบ และโค้ดของโปรเจกต์จริง&lt;/div&gt;" vertex="1" parent="1" style="whiteSpace=wrap;html=1;convertToSvg=1;spacing=10;fontFamily=Leelawadee UI;fontSize=16;fillColor=#e4f3e8;strokeColor=#498260;fontColor=#173d27;strokeWidth=1.6;rounded=1;arcSize=10;">
-          <mxGeometry x="450" y="828" width="408" height="80" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-scope-minor" value="" edge="1" parent="1" source="ui-scope" target="ui-minor" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=blockThin;endFill=1;strokeWidth=2;html=1;labelBackgroundColor=#ffffff;fontFamily=Leelawadee UI;fontSize=14;fontColor=#203d50;exitX=0;exitY=0.5;entryX=0.5;entryY=0;strokeColor=#5c7486;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="190" y="188" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="ui-scope-full" value="หน้าจอใหม่หรือเปลี่ยนโครงหลัก" edge="1" parent="1" source="ui-scope" target="ui-experiment" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=blockThin;endFill=1;strokeWidth=2;html=1;labelBackgroundColor=#ffffff;fontFamily=Leelawadee UI;fontSize=14;fontColor=#203d50;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#5c7486;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-scope-waive" value="" edge="1" parent="1" source="ui-scope" target="ui-waive" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=blockThin;endFill=1;strokeWidth=2;html=1;labelBackgroundColor=#ffffff;fontFamily=Leelawadee UI;fontSize=14;fontColor=#203d50;exitX=1;exitY=0.5;entryX=0.5;entryY=0;strokeColor=#5c7486;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1119" y="188" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="ui-exp-check" value="" edge="1" parent="1" source="ui-experiment" target="ui-check" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=blockThin;endFill=1;strokeWidth=2;html=1;labelBackgroundColor=#ffffff;fontFamily=Leelawadee UI;fontSize=14;fontColor=#203d50;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#5c7486;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-check-hold" value="ยังไม่ครบ" edge="1" parent="1" source="ui-check" target="ui-blocked" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=blockThin;endFill=1;strokeWidth=2;html=1;labelBackgroundColor=#ffffff;fontFamily=Leelawadee UI;fontSize=14;fontColor=#203d50;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#5c7486;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-retry" value="" edge="1" parent="1" source="ui-blocked" target="ui-experiment" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=blockThin;endFill=1;strokeWidth=2;html=1;labelBackgroundColor=#ffffff;fontFamily=Leelawadee UI;fontSize=14;fontColor=#203d50;exitX=0.5;exitY=0;entryX=1;entryY=0.5;dashed=1;strokeColor=#a87524;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="1119" y="398" />
-              <mxPoint x="900" y="398" />
-              <mxPoint x="900" y="331" />
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="ui-check-preview" value="ครบ" edge="1" parent="1" source="ui-check" target="ui-preview" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=blockThin;endFill=1;strokeWidth=2;html=1;labelBackgroundColor=#ffffff;fontFamily=Leelawadee UI;fontSize=14;fontColor=#203d50;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#5c7486;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-preview-g2" value="" edge="1" parent="1" source="ui-preview" target="ui-g2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=blockThin;endFill=1;strokeWidth=2;html=1;labelBackgroundColor=#ffffff;fontFamily=Leelawadee UI;fontSize=14;fontColor=#203d50;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#5c7486;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="ui-g2-approved" value="อนุมัติ" edge="1" parent="1" source="ui-g2" target="ui-build" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;endArrow=blockThin;endFill=1;strokeWidth=2;html=1;labelBackgroundColor=#ffffff;fontFamily=Leelawadee UI;fontSize=14;fontColor=#203d50;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#5c7486;">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-      </root>
+<root>
+  <mxCell id="0" />
+  <mxCell id="1" parent="0" />
+  <mxCell id="ui0" parent="1" vertex="1" value="งานที่เปลี่ยน UI ทุกขนาด" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf4f8;strokeColor=#4b8195;fontSize=18;">
+    <mxGeometry as="geometry" x="180" y="60" width="660" height="70" />
+  </mxCell>
+  <mxCell id="ui1" parent="1" vertex="1" value="ui-ux-pro-max · วิเคราะห์งานและเส้นทางผู้ใช้" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf4f8;strokeColor=#4b8195;fontSize=18;">
+    <mxGeometry as="geometry" x="180" y="185" width="660" height="70" />
+  </mxCell>
+  <mxCell id="edge1" parent="1" source="ui0" target="ui1" edge="1" style="endArrow=block;">
+    <mxGeometry as="geometry" relative="1" />
+  </mxCell>
+  <mxCell id="ui2" parent="1" vertex="1" value="frontend-design · สร้างหรือแก้หน้าด้วยคำของโปรเจกต์" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf4f8;strokeColor=#4b8195;fontSize=18;">
+    <mxGeometry as="geometry" x="180" y="310" width="660" height="70" />
+  </mxCell>
+  <mxCell id="edge2" parent="1" source="ui1" target="ui2" edge="1" style="endArrow=block;">
+    <mxGeometry as="geometry" relative="1" />
+  </mxCell>
+  <mxCell id="ui3" parent="1" vertex="1" value="impeccable · ลองใช้งาน ตรวจและแก้จุดที่พบ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf4f8;strokeColor=#4b8195;fontSize=18;">
+    <mxGeometry as="geometry" x="180" y="435" width="660" height="70" />
+  </mxCell>
+  <mxCell id="edge3" parent="1" source="ui2" target="ui3" edge="1" style="endArrow=block;">
+    <mxGeometry as="geometry" relative="1" />
+  </mxCell>
+  <mxCell id="ui4" parent="1" vertex="1" value="G2 · ผู้ใช้ทดลองและอนุมัติรุ่นต้นแบบ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eaf4f8;strokeColor=#4b8195;fontSize=18;">
+    <mxGeometry as="geometry" x="180" y="560" width="660" height="70" />
+  </mxCell>
+  <mxCell id="edge4" parent="1" source="ui3" target="ui4" edge="1" style="endArrow=block;">
+    <mxGeometry as="geometry" relative="1" />
+  </mxCell>
+</root>
     </mxGraphModel>
   </diagram>
 </mxfile>

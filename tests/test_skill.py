@@ -23,6 +23,23 @@ def run(*args):
 
 
 class GateTests(unittest.TestCase):
+    def test_legacy_catalog_requires_fresh_prototype_approval(self):
+        state = self.state()
+        state["gates"]["G2"].update(status="APPROVED", revision="old", approver="Owner",
+                                    evidence="old review", ui_catalog_scope="old-scope")
+        self.checkpoint.write_text(json.dumps(state), encoding="utf-8")
+        self.assertIn("STALE", self.gate("status"))
+        prototype = self.project / "prototype.html"
+        prototype.write_text("<button>Book</button>", encoding="utf-8")
+        self.gate("request", "--gate", "G2", "--subject", "prototype.html")
+        revision = self.state()["gates"]["G2"]["revision"]
+        self.gate("approve", "--gate", "G2", "--revision", revision,
+                  "--approver", "Owner", "--evidence", "Tried booking on mobile")
+        self.assertEqual(self.state()["gates"]["G2"]["status"], "APPROVED")
+        self.assertEqual(self.state()["history"][-2]["previous"]["ui_catalog_scope"], "old-scope")
+        prototype.write_text("<button>Cancel</button>", encoding="utf-8")
+        self.assertIn("STALE", self.gate("status"))
+
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)

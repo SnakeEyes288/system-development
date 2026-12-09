@@ -12,12 +12,12 @@
 2. **Clean Repository Structure (`.pipeline/`)**:
    - จัดเก็บไฟล์สถานะและเอกสารตรวจสอบไว้ในโฟลเดอร์เฉพาะ `.pipeline/` ไม่กองรกที่ Root Directory ของโปรเจกต์
 3. **Proportional Workflow (ยืดหยุ่นตามขนาดงาน)**:
-   - งานใหญ่รันเต็มรูปแบบ 1.0 ถึง 7.0
-   - งานแก้บั๊กเล็กสามารถทำแบบย่อและใช้คำสั่ง `waive` สำหรับ G2 เมื่อขอบเขตงานรุ่นนั้นไม่มี UI
+   - ใช้ [SKILL.md](SKILL.md) เลือกขั้นตอนตามขอบเขต แล้วเปิดเฉพาะคู่มือที่ต้องใช้
+   - งานใหญ่ทำครบขั้น 1.0 ถึง 7.0 งานแก้เฉพาะจุดตรวจตามผลกระทบ และใช้ `waive` เมื่อมี G2 ที่ต้องบันทึกสำหรับขอบเขตที่ไม่มี UI
 4. **Zero-Docker Dev Policy**:
    - แยก Domain ด้วย Repository/Adapter Pattern พร้อม Mock Adapter ในตัว รันเทสท์ในเครื่องได้ 100% Offline ไม่ต้องเปิด Docker
 5. **การออกแบบและพัฒนา UI**
-   - เปิด [คลัง UI01–UI36](assets/ui-catalog/index.html) เพื่อทดลองและเลือกต้นแบบ ดู [วิธีนำไปใช้กับโปรเจกต์](references/ui-catalog.md)
+   - ทุกงาน UI ใช้ ui-ux-pro-max → frontend-design → impeccable แล้วตรวจรับต้นแบบของโปรเจกต์ผ่าน G2 ดู [คู่มือ UI](references/ui-workflow.md)
 6. **OWASP Security Scanner (`scripts/security_audit.py`)**:
    - สแกนหา Hardcoded Secrets และช่องโหว่ OWASP Top 10 พร้อมระบบ Redaction ซ่อนรหัสผ่านในผลรายงาน
 7. **Production Verification (`scripts/verify_delivery.py`)**:
@@ -90,4 +90,4 @@ python scripts/verify_delivery.py . --export-release ./dist-package
 python -m unittest discover -s tests -v
 ```
 
-แทน `REVISION_FROM_REQUEST` ด้วยรุ่นที่คำสั่ง `request` แสดง และใช้คำอนุมัติจากแหล่งต้นทาง อ้างอิง [วิธีใช้ Gate และรายการไฟล์ส่งออก](SKILL.md) สำหรับการเปิดตรวจใหม่และการปรับจาก checkpoint schema 2
+แทน `REVISION_FROM_REQUEST` ด้วยรุ่นที่คำสั่ง `request` แสดง และใช้คำอนุมัติจากแหล่งต้นทาง ดู [คู่มือ Gate](references/pipeline-gates.md) สำหรับการเปิดตรวจใหม่และการปรับจาก checkpoint schema 2 และ [คู่มือส่งมอบ](references/delivery.md) สำหรับรายการไฟล์ส่งออก

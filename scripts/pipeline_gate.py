@@ -11,9 +11,6 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ui_catalog import check_catalog
-from ui_matrix import check_matrix, combinations
-
 VALID_STEPS = ["0", "1.0", "2.0", "2.5", "3.0", "3.5", "4.0", "5.0", "6.0", "6.5", "7.0"]
 GATE_STEPS = {"G1": "2.5", "G2": "3.0", "G3": "6.5"}
 GATE_NAMES = {
@@ -122,45 +119,18 @@ def subject_revision(project: Path, subject: str) -> str:
     return f"sha256:{digest.hexdigest()}"
 
 
-def gate_revision(project: Path, subject: str, ui_matrix: str | None) -> str:
-    revision = subject_revision(project, subject)
-    if ui_matrix is None:
-        return revision
-    matrix_digest, _ = check_matrix(project, ui_matrix)
-    combined = hashlib.sha256(f"{revision}:{matrix_digest}".encode("ascii")).hexdigest()
-    return f"sha256:{combined}"
-
-
-def catalog_revision(scope: str) -> str:
-    digest, _ = check_catalog()
-    key = hashlib.sha256(f"{scope}:{digest}".encode("utf-8")).hexdigest()
-    return f"sha256:{key}"
-
-
 def revision_problem(project: Path, record: dict) -> str | None:
     if not nonblank(record.get("revision")):
         return "revision missing; request this gate again"
-    scope = record.get("ui_catalog_scope")
-    if scope is not None:
-        try:
-            if not nonblank(scope) or catalog_revision(scope) != record["revision"]:
-                return "UI catalog changed; request this gate again"
-        except (OSError, ValueError) as error:
-            return f"UI catalog invalid: {error}"
-        return None
+    if record.get("ui_catalog_scope") is not None or record.get("ui_matrix") is not None:
+        return "legacy UI approval; request G2 again with the current prototype"
     subject = record.get("subject")
-    matrix = record.get("ui_matrix")
-    if subject is None and matrix is None:
+    if subject is None:
         return None
     try:
-        if not nonblank(subject):
-            return "invalid subject; request this gate again"
-        if gate_revision(project, subject, matrix) != record["revision"]:
-            artifact = "prototype or UI matrix" if matrix is not None else "subject"
-            return f"{artifact} changed; request this gate again"
-    except (OSError, RuntimeError, ValueError) as error:
-        if matrix is not None:
-            return f"UI matrix or prototype is unavailable or invalid: {error}"
+        if not nonblank(subject) or subject_revision(project, subject) != record["revision"]:
+            return "subject changed; request this gate again"
+    except (OSError, RuntimeError, ValueError):
         return "subject is unavailable; restore it or request this gate again"
     return None
 
@@ -221,7 +191,7 @@ def cmd_status(project: Path, checkpoint: dict) -> None:
 
         label = f"STALE ({status})" if problem else status
         print(f"[{gate}] {GATE_NAMES[gate]} (Step {step}): {label}")
-        for field in ("revision", "subject", "ui_matrix", "ui_catalog_scope", "approver", "evidence"):
+        for field in ("revision", "subject", "approver", "evidence"):
             if record.get(field):
                 print(f"    {field.capitalize()}: {record[field]}")
         if problem:
@@ -230,33 +200,24 @@ def cmd_status(project: Path, checkpoint: dict) -> None:
 
 def cmd_request(
     project: Path, pipeline: Path, checkpoint: dict, gate: str,
-    revision: str | None, subject: str | None, ui_matrix: str | None, ui_catalog: bool
+    revision: str | None, subject: str | None
 ) -> None:
     previous = checkpoint["gates"].get(gate, {})
-    if ui_catalog and (gate != "G2" or subject is not None or ui_matrix is not None):
-        raise ValueError("--ui-catalog requires G2 and a project scope passed as --revision.")
-    if ui_matrix is not None and (gate != "G2" or subject is None):
-        raise ValueError("--ui-matrix requires G2 and a local --subject.")
-    if ui_matrix is None and subject is not None and Path(subject).as_posix() == previous.get("subject"):
-        ui_matrix = previous.get("ui_matrix")
     if subject is not None:
         if not nonblank(subject):
             raise ValueError("--subject must be a nonblank relative file path.")
         subject = Path(subject).as_posix()
-        revision = gate_revision(project, subject, ui_matrix)
+        revision = subject_revision(project, subject)
     elif not nonblank(revision):
         raise ValueError("--revision must be nonblank.")
     revision = revision.strip()
-    scope = revision if ui_catalog or previous.get("ui_catalog_scope") == revision else None
-    if scope is not None:
-        revision = catalog_revision(scope)
 
     status = previous.get("status")
     same_subject = (
         previous.get("revision") == revision
         and previous.get("subject") == subject
-        and previous.get("ui_matrix") == ui_matrix
-        and previous.get("ui_catalog_scope") == scope
+        and previous.get("ui_matrix") is None
+        and previous.get("ui_catalog_scope") is None
     )
     if same_subject and (
         status == "PENDING" or decision_problem(project, gate, previous) is None
@@ -271,10 +232,6 @@ def cmd_request(
         "evidence": None,
         "updated_at": now_iso(),
     }
-    if ui_matrix is not None:
-        record["ui_matrix"] = ui_matrix
-    if scope is not None:
-        record["ui_catalog_scope"] = scope
     checkpoint["gates"][gate] = record
     if gate == "G2":
         checkpoint["selected_design"] = None
@@ -283,10 +240,6 @@ def cmd_request(
         "action": "REQUEST_GATE", "gate": gate, "revision": revision,
         "subject": subject, "step": checkpoint["current_step"],
     }
-    if ui_matrix is not None:
-        event["ui_matrix"] = ui_matrix
-    if scope is not None:
-        event["ui_catalog_scope"] = scope
     if status in ("PENDING", "APPROVED", "WAIVED"):
         event["previous"] = previous
     record_event(pipeline, checkpoint, event, f"Gate {gate} PENDING for {revision}.")
@@ -313,20 +266,6 @@ def cmd_decide(
     problem = revision_problem(project, record)
     if problem:
         raise ValueError(f"Gate {gate}: {problem}.")
-
-    matrix = record.get("ui_matrix")
-    if matrix is not None:
-        if status == "WAIVED":
-            raise ValueError("A G2 request with a UI matrix requires approval.")
-        _, finalists = check_matrix(project, matrix)
-        if design not in finalists:
-            raise ValueError("--design must select a finalist ID from the G2 UI matrix.")
-
-    if record.get("ui_catalog_scope") is not None:
-        if status == "WAIVED":
-            raise ValueError("A G2 request with the UI catalog requires approval.")
-        if design not in combinations():
-            raise ValueError("--design must select a catalog ID from UI01 through UI36.")
 
     if record.get("status") == status and (
         record.get("evidence"), record.get("approver"),
@@ -382,8 +321,6 @@ def parse_args():
     source = request.add_mutually_exclusive_group(required=True)
     source.add_argument("--subject", help="Project-relative file to fingerprint")
     source.add_argument("--revision", help="Immutable ID for an external subject")
-    request.add_argument("--ui-matrix", help="Project-relative JSON matrix for a local G2 prototype")
-    request.add_argument("--ui-catalog", action="store_true", help="Bind G2 to the shipped catalog")
 
     approve = commands.add_parser("approve", help="Record an approval for a pending revision")
     approve.add_argument("--gate", required=True, choices=GATE_STEPS)
@@ -417,8 +354,7 @@ def run_mutation(project: Path, pipeline: Path, args) -> None:
         else:
             checkpoint = load_checkpoint(pipeline)
             if args.cmd == "request":
-                cmd_request(project, pipeline, checkpoint, args.gate, args.revision, args.subject,
-                            args.ui_matrix, args.ui_catalog)
+                cmd_request(project, pipeline, checkpoint, args.gate, args.revision, args.subject)
             elif args.cmd in ("approve", "waive"):
                 status = "APPROVED" if args.cmd == "approve" else "WAIVED"
                 cmd_decide(project, pipeline, checkpoint, args.gate, args.revision, args.evidence,
