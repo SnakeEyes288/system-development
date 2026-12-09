@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ตรวจการจอง</title>
+  <style>
+    body { max-width: 34rem; margin: 3rem auto; padding: 0 1rem; font: 1rem system-ui; color: #152b34; }
+    button { padding: .7rem 1rem; font: inherit; color: white; background: #174959; border: 0; border-radius: .4rem; }
+    button:focus-visible { outline: .2rem solid #174959; outline-offset: .2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ตรวจการจอง</h1>
+    <p>ห้องอรุณ เวลา 10:00–11:00 น.</p>
+    <button type="button" id="confirm">ตกลง</button>
+    <p id="result" role="status"></p>
+  </main>
+  <script>
+    document.querySelector('#confirm').addEventListener('click', () => {
+      document.querySelector('#result').textContent = 'บันทึกการจองแล้ว';
+    });
+  </script>
+</body>
+</html>

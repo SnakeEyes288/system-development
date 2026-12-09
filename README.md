@@ -90,4 +90,6 @@ python scripts/verify_delivery.py . --export-release ./dist-package
 python -m unittest discover -s tests -v
 ```
 
+ใช้ [โจทย์ทดสอบพฤติกรรม Agent](tests/ui-eval/README.md) เมื่อต้องตรวจว่าการแก้สกิลยังพา Agent ใช้เครื่องมือและตรวจหน้าจอจริงได้ตามลำดับ
+
 แทน `REVISION_FROM_REQUEST` ด้วยรุ่นที่คำสั่ง `request` แสดง และใช้คำอนุมัติจากแหล่งต้นทาง ดู [คู่มือ Gate](references/pipeline-gates.md) สำหรับการเปิดตรวจใหม่และการปรับจาก checkpoint schema 2 และ [คู่มือส่งมอบ](references/delivery.md) สำหรับรายการไฟล์ส่งออก

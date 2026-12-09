@@ -99,6 +99,8 @@
 
 ## 2. โครงสร้าง `Visual Direction & Design System Audit Report` (แสดงในแชทที่ขั้นที่ 3.0)
 
+ทั้งรายงานนี้และ `REVIEW_GATE.md` ใช้สถานะ **ผ่าน**, **ไม่ผ่าน**, **ยังไม่ได้ตรวจ** หรือ **ไม่เกี่ยวข้อง** ใช้ **ผ่าน** เมื่อมีหลักฐานจากรุ่นที่ตรวจ เช่น คำสั่งและผลทดสอบ หรือการกด Tab ถึงปุ่มพร้อมเห็นกรอบโฟกัส ระบุเหตุผลเมื่อใช้ **ไม่เกี่ยวข้อง** และระบุข้อจำกัดเมื่อยังตรวจไม่ได้ งานเล็กใช้หนึ่งบรรทัดต่อข้อที่ตรวจหรือค้างอยู่ได้
+
 ```markdown
 ### 🎨 รายงานตรวจสอบคุณภาพการออกแบบ UX/UI (Visual Direction & Design System Audit)
 - **ดินแดนศิลปะที่เลือก (Chosen Anchor):** [Swiss / Industrial / Brutalist / Retro-Futuristic / Aurora / Organic / Lo-Fi / Chaotic]
@@ -107,9 +109,14 @@
   - *Primitive Tokens:* [ค่าสีดิบ, ฟอนต์หลัก/รอง, สเกล Spacing 4px/8px]
   - *Semantic Tokens:* [การแมปสีพื้นหลัง, สีตัวอักษร, และสีขอบตามบทบาท]
   - *Component Tokens:* [ค่าตัวแปรเฉพาะปุ่ม, การ์ด, อินพุต]
-- **วินัยด้านเนื้อหา (Content Discipline Check):** ผ่านเกณฑ์ 100% (ไร้ข้อมูล telemetry ปลอม, ไร้ subtitle ขยะ, ใช้ copy มาตรฐาน, ใช้ Inline SVG แทน Emoji, และตัดสำนวน AI Cliché ทั้งหมด)
-- **การเข้าถึงและสถานะ (Accessibility & States):** คอนทราสต์ผ่าน WCAG AA ขั้นต่ำ 4.5:1, มีสถานะ Hover/Active/Focus-visible ครบทุกคอนโทรล, รองรับ Mobile Touch Target 44x44px
-- **ต้นแบบที่ตรวจ:** [พาธหรือรุ่นและผลการลองงานหลัก]
+- **ต้นแบบที่ตรวจ** [พาธหรือรุ่น หน้าจอ และงานหลักที่ลอง]
+
+| สิ่งที่ตรวจ | สถานะ | หลักฐานหรือเหตุผล |
+| --- | --- | --- |
+| ลองงานหลักและกรณีที่อาจทำพลาด | ยังไม่ได้ตรวจ | — |
+| ความชัดเจนของคำและปุ่ม | ยังไม่ได้ตรวจ | — |
+| การเข้าถึงและสถานะที่เกี่ยวข้อง | ยังไม่ได้ตรวจ | — |
+| การแสดงผลตามขนาดจอที่ได้รับผล | ยังไม่ได้ตรวจ | — |
 ```
 
 ---
@@ -157,30 +164,33 @@
 
 ## 3. โครงสร้าง `REVIEW_GATE.md` (ใช้ในขั้นที่ 6.5)
 
+เลือกหัวข้อตรวจรับตามขอบเขตงานและใช้สถานะเดียวกับรายงาน UX/UI
+
 ```markdown
 # รายงานการตรวจรับคุณภาพระบบก่อนส่งมอบ (Multi-Role Review Gate)
 
 ## 1. ผลการตรวจแยกตาม 6 บทบาท
-- **1. System Architect:** [PASS/FAIL] ตรวจสอบการแยก Domain และ Adapter ตามสถาปัตยกรรม MVA รันเทสท์แบบ Offline ได้ 100% โดยไม่ต้องพึ่งพา Docker บนเครื่องพัฒนา
-- **2. Lead Developer:** [PASS/FAIL] ตรวจสอบความสะอาดของโค้ด สอดคล้องตาม Spec และ Clean Code
-- **3. QA & Reliability Engineer:** [PASS/FAIL] ตรวจสอบผลการรันชุดทดสอบอัตโนมัติครบถ้วน 100% ทั้ง Unit, Integration และ Edge Cases
-- **4. Security Auditor:** [PASS/FAIL] ผลการรัน `scripts/security_audit.py` ผ่านเกณฑ์ ไม่พบ Hardcoded Secrets และช่องโหว่ OWASP
-- **5. UX/UI & Usability Auditor:** [PASS/FAIL] ผลการตรวจ Visual Direction (Anchor Fidelity), 3-Tier Design Tokens และ Content Discipline
-- **6. Orchestrator Verdict:** [APPROVED_FOR_DELIVERY / REJECTED]
+| บทบาท | สิ่งที่ตรวจ | สถานะ | หลักฐานหรือเหตุผล |
+| --- | --- | --- | --- |
+| System Architect | การแยก Domain และ Adapter และการทดสอบออฟไลน์ที่เกี่ยวข้อง | ยังไม่ได้ตรวจ | — |
+| Lead Developer | โค้ดที่เปลี่ยนและความสอดคล้องกับสเปก | ยังไม่ได้ตรวจ | — |
+| QA & Reliability Engineer | ผลชุดทดสอบและกรณีขอบที่เกี่ยวข้อง | ยังไม่ได้ตรวจ | — |
+| Security Auditor | ขอบเขตและผลสแกนจาก `scripts/security_audit.py` | ยังไม่ได้ตรวจ | — |
+| UX/UI & Usability Auditor | งานหลัก การเข้าถึง และทิศทางของหน้าที่เปลี่ยน | ยังไม่ได้ตรวจ | — |
+| Orchestrator | คำตัดสินและรุ่นที่ตรวจรับ | ยังไม่ได้ตรวจ | — |
 
 ## 2. ตารางตรวจสอบ Visual Direction & Design System Scorecard
-| หัวข้อตรวจสอบ | เกณฑ์มาตรฐาน | สถานะ |
-| :--- | :--- | :---: |
-| 1. Aesthetic Anchor Fidelity | ยึดมั่นใน 1 Anchor ตาม CSS Tokens ไม่ผสมข้ามสายพันธุ์ | PASS |
-| 2. Layout and Workflow | โครงหน้าตอบงานหลัก และผู้ใช้ทำงานหลักได้บนต้นแบบที่ตรวจ | [ผลตรวจและหลักฐาน] |
-| 3. 3-Tier Tokens Architecture | จัดการตัวแปร CSS แยก Primitive, Semantic, Component เป็นระบบ | PASS |
-| 4. Content Discipline (No Fake Data) | ไม่สร้างข้อมูล Telemetry หลอก หรือ Session ปลอมเพื่อประดับหน้า | PASS |
-| 5. Clean UI Copy & No Filler Labels | ใช้ Copy มาตรฐานสำหรับ Action ตัด Subtitle ขยะและ AI Cliché | PASS |
-| 6. Real Inline SVG Icons | ใช้ Inline SVG ที่มี aria-hidden ไม่ใช้อีโมจิหรือ Unicode glyphs | PASS |
-| 7. Complete Interactive States | รองรับ Default, Hover, Active, Focus-visible, Disabled ครบ | PASS |
-| 8. WCAG AA Contrast | ความต่างสีตัวอักษรกับพื้นหลังผ่านเกณฑ์อย่างน้อย 4.5:1 | PASS |
-| 9. Responsive & Touch Targets | พื้นที่สัมผัสบน Mobile ขั้นต่ำ 44x44px พร้อม Meta Viewport | PASS |
-| 10. Harmonic Scales | สเกล Spacing, Radius, Typography สอดคล้องกันทั้งระบบ | PASS |
-| 11. Zero-Docker Local Verification | รันทดสอบในเครื่องผ่านได้ 100% Offline | PASS |
-| 12. Complete Traceable Audit Trail | บันทึกประวัติและหลักฐานการตัดสินใจครบถ้วนใน `.pipeline/` | PASS |
+| หัวข้อตรวจสอบ | เกณฑ์ | สถานะ | หลักฐานหรือเหตุผล |
+| --- | --- | --- | --- |
+| ทิศทางภาพ | หน้าจอสอดคล้องกับทิศทางที่ตกลง | ยังไม่ได้ตรวจ | — |
+| โครงหน้าและเส้นทาง | ผู้ใช้ทำงานหลักได้บนต้นแบบที่ตรวจ | ยังไม่ได้ตรวจ | — |
+| Design tokens | ใช้ token ตามระบบและขอบเขตของงาน | ยังไม่ได้ตรวจ | — |
+| เนื้อหา | ข้อมูลจำลองมีป้ายกำกับ และคำบนปุ่มบอกผลของการกด | ยังไม่ได้ตรวจ | — |
+| ไอคอน | ไอคอนที่เป็นปุ่มมีชื่อที่เข้าถึงได้ และไอคอนตกแต่งไม่รบกวนการอ่าน | ยังไม่ได้ตรวจ | — |
+| การโต้ตอบ | มีสถานะและกรอบโฟกัสที่มองเห็นได้ตามคอนโทรลที่ตรวจ | ยังไม่ได้ตรวจ | — |
+| Contrast | วัดตัวอักษรและคอนโทรลตามเกณฑ์ที่โครงการใช้ | ยังไม่ได้ตรวจ | — |
+| ขนาดจอและเป้าสัมผัส | ลองหน้าที่ขนาดจอและอุปกรณ์ที่ได้รับผล | ยังไม่ได้ตรวจ | — |
+| สเกลภาพ | ระยะห่าง มุม และตัวอักษรสอดคล้องกับโปรเจกต์ | ยังไม่ได้ตรวจ | — |
+| การทดสอบออฟไลน์ | รันกรณีที่เกี่ยวข้องกับการส่งมอบในสภาพแวดล้อมที่กำหนด | ยังไม่ได้ตรวจ | — |
+| ประวัติตรวจรับ | อ้างรุ่นและหลักฐานใน `.pipeline/` | ยังไม่ได้ตรวจ | — |
 ```

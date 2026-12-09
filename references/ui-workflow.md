@@ -8,11 +8,11 @@
 
 ตัวอย่างงานแก้คำบนปุ่ม ให้ช่วงแรกตรวจว่าคำตรงกับผลของการกด ช่วงที่สองแก้ label ใน component เดิม และช่วงที่สามลองกดปุ่ม ตรวจชื่อที่อ่านได้กับการตัดบรรทัดบนมือถือ
 
-เมื่อถึง G2 ให้ผู้ใช้ลองต้นแบบของงานนี้และอนุมัติรุ่นที่ตรวจจริงตาม [คู่มือ Gate](pipeline-gates.md) สำหรับต้นแบบหลายไฟล์ให้ใช้รหัส build หรือ commit ที่ครอบคลุมทั้งหน้ากับทรัพยากรประกอบ จดสั้น ๆ ว่าแต่ละ Skill มีผลต่อการตัดสินใจหรือการตรวจอะไร
+เมื่อถึง G2 ให้ผู้ใช้ลองต้นแบบของงานนี้และอนุมัติรุ่นที่ตรวจจริงตาม [คู่มือ Gate](pipeline-gates.md) สำหรับต้นแบบหลายไฟล์ให้ใช้รหัส build หรือ commit ที่ครอบคลุมทั้งหน้ากับทรัพยากรประกอบ จดสั้น ๆ ว่าแต่ละ Skill มีผลต่อการตัดสินใจหรือการตรวจอะไร ระบุหน้าจอ สิ่งที่ลอง และผลที่เห็นจริง ถ้าตรวจไม่ได้ให้ระบุข้อจำกัด ใช้ [เทมเพลตหลักฐาน](artifact-templates.md) เมื่อต้องทำรายงาน
 
 ## เมื่อ Skill ขาด
 
-ตรวจตำแหน่งติดตั้งของ Agent ก่อน สำหรับ ui-ux-pro-max ตรวจ scripts/search.py และ data/ ด้วย ติดตั้งเฉพาะตัวที่ขาดเมื่อได้รับสิทธิ์ ใช้แหล่งติดตั้งของ impeccable ที่โครงการหรือ Agent ยืนยันได้ หากยังใช้ Skill ใดไม่ได้ ให้แจ้งช่วงที่ค้างและสาเหตุ กลับมาทำช่วงนั้นก่อนถือว่างาน UI ครบ
+ตรวจตำแหน่งติดตั้งของ Agent ก่อน สำหรับ ui-ux-pro-max ตรวจ `scripts/search.py` และ `data/` ด้วย ติดตั้งเฉพาะตัวที่ขาดเมื่อได้รับสิทธิ์ หากยังใช้ Skill ใดไม่ได้ ให้แจ้งช่วงที่ค้างและสาเหตุ กลับมาทำช่วงนั้นก่อนถือว่างาน UI ครบ
 
 ### ติดตั้งในโปรเจกต์สำหรับ Codex
 
@@ -21,7 +21,10 @@
 ```shell
 npx --yes skills add Ilm-Alan/frontend-design --skill frontend-design --agent codex --yes
 npx --yes ui-ux-pro-max-cli init --ai codex
+npx --yes skills add pbakaus/impeccable --skill impeccable --agent codex --yes
 ```
+
+สำหรับ Impeccable ให้ตรวจ `.agents/skills/impeccable/SKILL.md` และไฟล์ `reference/critique.md` กับ `reference/audit.md` ใต้โฟลเดอร์เดียวกัน เลือกเฉพาะ Skill ชื่อ `impeccable` เพื่อให้แต่ละขั้นใช้สกิลที่กำหนดไว้ [วิธีติดตั้งจากผู้พัฒนา](https://impeccable.style/#install)
 
 เลือก `frontend-design` ของ Ilm-Alan เพราะเป็นฉบับ Eight Aesthetic Anchors ที่กระบวนการนี้อ้างถึง ผู้ดูแล repo มีคำสั่ง Git clone สำหรับ Codex, Claude Code และ Gemini CLI ด้วย สำหรับ Agent อื่นให้ใช้ชื่อ Agent ที่เครื่องมือติดตั้งรองรับและตรวจตำแหน่งที่คำสั่งรายงาน [frontend-design](https://github.com/Ilm-Alan/frontend-design#install) · [UI/UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill#installation) · [Skills CLI](https://github.com/vercel-labs/skills#install-a-skill)
 
